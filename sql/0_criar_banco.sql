@@ -183,7 +183,10 @@ CREATE TABLE silver_passagem (
 CREATE TABLE silver_trecho (
     id_trecho          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     id_viagem          VARCHAR(20) NOT NULL,
-    sequencia_trecho   INT,
+    -- NOT NULL aqui e proposital: no PostgreSQL, UNIQUE permite varios NULL.
+    -- Se sequencia_trecho aceitasse nulo, a constraint UNIQUE abaixo deixaria
+    -- passar varios trechos sem sequencia na mesma viagem, perdendo a garantia.
+    sequencia_trecho   INT NOT NULL,
     origem_data        DATE,
     origem_uf          VARCHAR(40),
     origem_cidade      VARCHAR(80),
@@ -196,3 +199,27 @@ CREATE TABLE silver_trecho (
         FOREIGN KEY (id_viagem) REFERENCES silver_viagem (id_viagem),
     CONSTRAINT uq_silver_trecho_viagem_sequencia UNIQUE (id_viagem, sequencia_trecho)
 );
+
+-- =============================================================================
+-- INDICES - nao fazem parte do dicionario, mas sem eles as consultas da Gold
+-- percorrem a tabela inteira (763 mil trechos) a cada JOIN.
+-- O trecho NAO ganha indice em id_viagem porque a constraint UNIQUE
+-- (id_viagem, sequencia_trecho) ja cria um indice que comeca por id_viagem.
+-- =============================================================================
+CREATE INDEX idx_silver_pagamento_viagem ON silver_pagamento (id_viagem);
+CREATE INDEX idx_silver_passagem_viagem  ON silver_passagem  (id_viagem);
+CREATE INDEX idx_silver_pagamento_tipo   ON silver_pagamento (tipo_pagamento);
+CREATE INDEX idx_silver_pagamento_orgao  ON silver_pagamento (nome_orgao_pagador);
+CREATE INDEX idx_silver_viagem_orgao     ON silver_viagem    (nome_orgao_superior);
+CREATE INDEX idx_silver_trecho_destino   ON silver_trecho    (destino_uf);
+
+COMMENT ON TABLE silver_pagamento IS
+    'Um pagamento por linha. Nao tem chave natural: a mesma viagem pode ter varios pagamentos iguais.';
+COMMENT ON TABLE silver_passagem IS
+    'Uma passagem por linha. Nao tem chave natural, pelo mesmo motivo dos pagamentos.';
+COMMENT ON TABLE silver_trecho IS
+    'Um trecho por linha, unico por (id_viagem, sequencia_trecho).';
+COMMENT ON COLUMN silver_viagem.valor_total IS
+    'diarias + passagens + outros gastos - devolucao. Sem CHECK >= 0: existem 3 viagens com total negativo na fonte.';
+COMMENT ON COLUMN silver_viagem.duracao_dias IS
+    'Contagem inclusiva: data_fim - data_inicio + 1. Idas e voltas no mesmo dia valem 1.';

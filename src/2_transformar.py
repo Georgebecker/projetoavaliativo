@@ -501,6 +501,14 @@ def transformar_trechos(conexao_leitura, conexao_escrita, ids_viagem, rejeicoes)
                 rejeicoes.adicionar("silver_trecho", str(erro), id_viagem)
                 continue
 
+                if sequencia is None:
+                    # sequencia_trecho e NOT NULL na Silver: sem ela a constraint
+                    # UNIQUE nao garante nada, porque NULL nao se compara com NULL.
+                    rejeicoes.adicionar(
+                        "silver_trecho", "sequencia_trecho vazia", id_viagem
+                    )
+                    continue
+
             chave = (id_viagem, sequencia)
             if chave in vistos:
                 rejeicoes.adicionar(
@@ -531,6 +539,45 @@ def transformar_trechos(conexao_leitura, conexao_escrita, ids_viagem, rejeicoes)
         registrador.debug("silver_trecho: %s linhas", inseridas)
 
     return inseridas
+
+
+# ---------------------------------------------------------------------------
+# Relatorio de qualidade da carga
+# ---------------------------------------------------------------------------
+def relatorio_qualidade(conexao, rejeicoes: Rejeicoes) -> None:
+    """
+    Mostra, no fim da carga, o que ficou nulo, qual o periodo coberto e quais
+    valores fogem do esperado.
+
+    Serve para responder a pergunta "a limpeza funcionou?" com numero, e nao com
+    impressao. Se um dia a fonte mudar, este relatorio mostra a diferenca.
+    """
+    consultas = {
+        "viagens sem data de inicio": "SELECT COUNT(*) FROM silver_viagem WHERE data_inicio IS NULL",
+        "viagens com fim anterior ao inicio": "SELECT COUNT(*) FROM silver_viagem WHERE data_fim < data_inicio",
+        "viagens com data de fim fora de 2025": "SELECT COUNT(*) FROM silver_viagem WHERE data_fim > DATE '2025-12-31'",
+        "viagens com valor_total negativo": "SELECT COUNT(*) FROM silver_viagem WHERE valor_total < 0",
+        "viagens sem cargo informado": "SELECT COUNT(*) FROM silver_viagem WHERE cargo IS NULL",
+        "pagamentos sem orgao pagador": "SELECT COUNT(*) FROM silver_pagamento WHERE nome_orgao_pagador IS NULL",
+        "passagens sem data de emissao": "SELECT COUNT(*) FROM silver_passagem WHERE data_emissao IS NULL",
+        "trechos sem UF de destino": "SELECT COUNT(*) FROM silver_trecho WHERE destino_uf IS NULL",
+        "trechos com meio de transporte 'Invalido'": "SELECT COUNT(*) FROM silver_trecho WHERE meio_transporte = 'Inválido'",
+    }
+    registrador.info("Relatorio de qualidade da camada Silver:")
+    with conexao.cursor() as cursor:
+        for rotulo, sql in consultas.items():
+            cursor.execute(sql)
+            registrador.info("  %-45s %s", rotulo, f"{cursor.fetchone()[0]:,}".replace(",", "."))
+
+        cursor.execute("SELECT MIN(data_inicio), MAX(data_fim) FROM silver_viagem")
+        inicio, fim = cursor.fetchone()
+        registrador.info("  %-45s %s a %s", "periodo coberto", inicio, fim)
+
+        cursor.execute("SELECT MIN(duracao_dias), MAX(duracao_dias) FROM silver_viagem")
+        minimo, maximo = cursor.fetchone()
+        registrador.info("  %-45s %s a %s dias", "duracao", minimo, maximo)
+
+    registrador.info("  %-45s %s", "linhas recusadas nesta carga", rejeicoes.total())
 
 
 # ---------------------------------------------------------------------------
@@ -607,6 +654,15 @@ def main() -> int:
             registrador.warning("  %-18s %-45s %s", tabela, motivo, quantidade)
     else:
         registrador.info("Nenhuma linha recusada.")
+
+    try:
+        conexao_conferencia = conectar()
+        try:
+            relatorio_qualidade(conexao_conferencia, rejeicoes)
+        finally:
+            conexao_conferencia.close()
+    except RuntimeError as erro:
+        registrador.warning("Nao foi possivel gerar o relatorio de qualidade: %s", erro)
 
     if min(total_viagens, total_pagamentos, total_passagens, total_trechos) == 0:
         registrador.error("Alguma tabela Silver ficou vazia - a carga nao esta completa.")

@@ -61,12 +61,13 @@ def extrair_id_do_link(texto: str) -> str:
     return achado.group(1) if achado else texto
 
 
-def procurar_zip_na_pasta(id_pasta: str):
+def listar_conteudo_pasta(id_pasta: str):
     """
-    Procura o primeiro arquivo .zip dentro de uma pasta publica do Drive.
+    Devolve (arquivos, subpastas) de uma pasta publica do Drive.
 
-    Devolve o ID do arquivo, ou None se a pasta nao existir, nao for publica ou
-    nao tiver ZIP dentro. Nao levanta erro: quem chama decide a mensagem.
+    arquivos  -> lista de (id, nome)
+    subpastas -> lista de id
+    Se a pasta nao existir ou nao for publica, devolve ([], []).
     """
     import re
 
@@ -75,18 +76,54 @@ def procurar_zip_na_pasta(id_pasta: str):
             config.URL_LISTAR_PASTA_DRIVE.format(id=id_pasta), timeout=60
         )
         if resposta.status_code != 200:
-            return None
+            return [], []
     except requests.RequestException:
-        return None
+        return [], []
 
-    # Cada arquivo aparece como um link .../file/d/<ID>/view seguido do nome.
-    padrao = re.compile(
-        r'href="https://drive\.google\.com/file/d/([A-Za-z0-9_-]{20,})/view[^"]*"[^>]*>([^<]*)<'
+    arquivos = []
+    for bloco in resposta.text.split('<div class="flip-entry"')[1:]:
+        id_arquivo = re.search(r"/file/d/([A-Za-z0-9_-]{20,})/", bloco)
+        nome = re.search(r'flip-entry-title">([^<]*)<', bloco)
+        if id_arquivo:
+            arquivos.append((id_arquivo.group(1), (nome.group(1) if nome else "").strip()))
+
+    subpastas = re.findall(
+        r'href="https://drive\.google\.com/drive/folders/([A-Za-z0-9_-]{20,})"',
+        resposta.text,
     )
-    for id_arquivo, nome in padrao.findall(resposta.text):
-        if nome.strip().lower().endswith(".zip"):
-            return id_arquivo
-    return None
+    return arquivos, list(dict.fromkeys(subpastas))
+
+
+def procurar_zip_na_pasta(id_pasta: str, profundidade: int = 2):
+    """
+    Procura um arquivo .zip dentro de uma pasta publica do Drive e devolve
+    (id, nome), ou (None, None) se nao achar.
+
+    A busca desce ate 'profundidade' niveis de subpasta, porque a pasta do
+    enunciado vem assim: a raiz tem _MySQL, _PostgreSQL e data, e o ZIP esta
+    dentro de data. Sem descer, o download nunca encontraria o arquivo.
+
+    Se config.DRIVE_FILE_NAME estiver definido, esse nome tem prioridade; senao,
+    vale o primeiro .zip encontrado.
+    """
+    if profundidade < 0:
+        return None, None
+
+    arquivos, subpastas = listar_conteudo_pasta(id_pasta)
+    zips = [(fid, nome) for fid, nome in arquivos if nome.lower().endswith(".zip")]
+
+    if config.DRIVE_FILE_NAME:
+        for fid, nome in zips:
+            if nome.lower() == config.DRIVE_FILE_NAME.lower():
+                return fid, nome
+    if zips:
+        return zips[0]
+
+    for subpasta in subpastas:
+        fid, nome = procurar_zip_na_pasta(subpasta, profundidade - 1)
+        if fid:
+            return fid, nome
+    return None, None
 
 
 def baixar_arquivo(id_arquivo: str, destino: Path):
@@ -155,8 +192,9 @@ def baixar_zip(destino: Path) -> Path:
 
     registrador.info("O ID informado nao devolveu um ZIP (%s).", motivo)
     registrador.info("Procurando um .zip dentro da pasta %s...", id_configurado)
-    id_do_zip = procurar_zip_na_pasta(id_configurado)
+    id_do_zip, nome_do_zip = procurar_zip_na_pasta(id_configurado)
     if id_do_zip:
+        registrador.info("Encontrado na pasta: %s", nome_do_zip or id_do_zip)
         motivo = baixar_arquivo(id_do_zip, destino)
         if motivo is None:
             tamanho_mb = destino.stat().st_size / (1024 * 1024)

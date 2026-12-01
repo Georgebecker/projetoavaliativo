@@ -10,11 +10,13 @@ feitos à mão. As cores e os eixos vêm do próprio código; se o dado mudar, a
 
 ## 3. Viagem de maior duração e seu custo total
 
-![Barras horizontais com as cinco viagens mais longas e a quantidade de dias de cada uma](img/03-duracao-viagens.png)
+![Quatro cartões com duração, custo total, custo médio das cinco mais longas e quantidade de viagens acima de 300 dias](img/03-indicadores-viagem-longa.png)
 
-*As cinco viagens mais longas da base. A primeira tem 384 dias — e custo total de R$ 0,00,
-sinal claro de erro na data de fim. Três das cinco terminam em 2026, fora do período
-analisado (jan–jun/2025). O dado entra na Silver como está; o alerta fica na leitura.*
+*A viagem mais longa tem 384 dias — e custo total de R$ 0,00, sinal claro de erro na
+data de fim. O enunciado pede "card de indicadores + tabela detalhada" para esta
+pergunta, e é o que está aqui: quatro números grandes em vez de um gráfico de barras,
+porque a resposta é um valor único, não uma comparação. A tabela com as cinco viagens
+mais longas aparece logo abaixo, no notebook.*
 
 ## 6. UF de destino com mais trechos
 
@@ -24,6 +26,22 @@ analisado (jan–jun/2025). O dado entra na Silver como está; o alerta fica na 
 diferença interessante está nas viagens: o DF aparece em 72.297 viagens contra 46.392 de
 São Paulo — ou seja, muitas idas e voltas curtas para a capital, contra menos viagens com
 mais paradas em São Paulo.*
+
+---
+
+## O que mudou na versão final da dataviz
+
+Três escolhas foram trocadas depois de olhar o resultado renderizado:
+
+| Onde | Antes | Agora | Por quê |
+| --- | --- | --- | --- |
+| Pergunta 3 | barras com dias | **cartões de indicadores** | a resposta é um número, não uma comparação |
+| Pergunta 4 | barras horizontais | **barras verticais** | quatro categorias de nome curto cabem no eixo |
+| Pergunta 5 | barras horizontais | **rosca com legenda** | a pergunta é "de que é feito o total?" |
+
+Na rosca, os nomes saíram de cima da fatia e foram para uma legenda ao lado: com oito
+categorias, os rótulos se sobrepunham e não dava para ler. Nos gráficos de barra, a maior
+barra ganha uma cor diferente — não é enfeite, é o olho indo direto ao ponto.
 
 ---
 

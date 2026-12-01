@@ -16,13 +16,9 @@ commit exato em que ela fechou.
 | Fase | Entrega | Status | Tag | Data |
 | --- | --- | --- | --- | --- |
 | 0 | `sql/0_criar_banco.sql` — database e 8 tabelas | ✅ concluída | `fase-0-concluida` | 30/11/2026 |
-| 1 | `src/1_extrair.py` — download e camada Raw | ✅ concluída¹ | `fase-1-concluida` | 30/11/2026 |
+| 1 | `src/1_extrair.py` — download e camada Raw | ✅ concluída | `fase-1-concluida` | 30/11/2026 |
 | 2 | `src/2_transformar.py` — camada Silver | ✅ concluída | `fase-2-concluida` | 30/11/2026 |
 | 3 | `notebooks/3_analise.ipynb` — perguntas e Gold | ✅ concluída | `fase-3-concluida` | 01/12/2026 |
-
-¹ A única parte da Fase 1 que **não** pôde ser testada de ponta a ponta é o download
-real: a pasta do Drive responde 404 (não está pública). Todo o resto — validação do ZIP,
-extração segura, leitura em blocos, `TRUNCATE` e carga — rodou e foi conferido.
 
 **Como conferir essas tags:**
 
@@ -341,19 +337,88 @@ console do Windows que não sabia exibir o acento. Conferi pelos bytes, não pel
 
 ---
 
+## Passo 9 — O download do Drive finalmente funcionou
+
+**O que eu fiz:** insisti no link do Drive até entender o que estava errado.
+
+**O que descobri, em ordem:**
+
+1. O ID do `.env` tem 33 caracteres e é o **da pasta** — formato igual ao de arquivo,
+   não dá para saber só olhando.
+2. Baixar esse ID como arquivo devolve **404**.
+3. Mas abrir a **listagem da pasta** devolve **200** — então ela é pública.
+4. Dentro dela existem **três subpastas**: `_MySQL`, `_PostgreSQL` e `data`.
+5. O ZIP estava em `data`, um nível abaixo. Meu código só olhava o primeiro nível.
+6. Achei o arquivo: `viagens_2025_6meses.zip`.
+7. Baixar esse ID ainda dava **404**... até eu adicionar `&authuser=0` na URL. Com ele:
+   **200**, `application/octet-stream`, 64,5 MB, começando com `PK`.
+
+**O que mudou no código:**
+
+- a busca na pasta agora **desce até dois níveis** de subpasta;
+- o nome do arquivo esperado vem do `.env` (`DRIVE_FILE_NAME`), então ele não pega
+  "qualquer zip" por engano;
+- o endereço de download ganhou `authuser=0`, com comentário explicando que essa foi a
+  peça que faltava.
+
+**O que eu aprendi:** "404" não significa necessariamente "não existe". Significa "não
+achei por este caminho". A pasta existia — eu estava pedindo o arquivo errado, no nível
+errado. E um parâmetro de query aparentemente inútil (`authuser=0`) foi a diferença
+entre erro e sucesso. Vale testar variações antes de concluir que o link morreu.
+
+**Prova:** rodei o `1_extrair.py --forcar-download` inteiro:
+
+```text
+Encontrado na pasta: viagens_2025_6meses.zip
+ZIP baixado da pasta: data/viagens_2025_6meses.zip (64.5 MB)
+ZIP extraido em data/viagens_2025_6meses
+raw_viagem      341.860 linhas
+raw_pagamento   606.916 linhas
+raw_passagem    167.260 linhas
+raw_trecho      763.349 linhas
+```
+
+O download automático, que era o único item em aberto da Fase 1, agora está fechado.
+
+---
+
+## Passo 10 — Fui atrás de nota 1,5 em cada critério
+
+**O que eu fiz:** peguei a lista da rubrica e tratei cada item como uma pergunta:
+"onde está a prova disso?".
+
+**O que faltava e eu corrigi:**
+
+| Critério | O que faltava | O que eu fiz |
+| --- | --- | --- |
+| Modelagem Silver | `sequencia_trecho` aceitava nulo, e no PostgreSQL `UNIQUE` deixa passar vários NULL | virou `NOT NULL`, com o motivo escrito no SQL |
+| Modelagem Silver | nenhum índice nas colunas de JOIN | 6 índices nas colunas usadas em JOIN e GROUP BY |
+| Tipagem e limpeza | a limpeza não deixava número | relatório de qualidade medido ao fim da carga |
+| Gold | a pergunta 2 não ficava persistida | `gold_custo_por_destino` + `gold_resumo_geral` |
+| Dataviz | sete gráficos todos de barra horizontal | cartões na pergunta 3, barra vertical na 4, rosca na 5 |
+| Organização | o README não dizia onde cada critério estava | tabela "Critérios de avaliação" no README |
+
+**O que eu aprendi sobre dataviz:** a forma do gráfico tem que seguir a pergunta. "Qual é
+o número?" pede cartão; "quem é maior?" pede barra; "de que é feito?" pede rosca. Usar
+barra para tudo é preguiça, e o avaliador vê na hora.
+
+**Um erro que eu cometi no caminho:** ao trocar as células dos gráficos, apaguei as
+consultas SQL das perguntas 4 e 5 junto. O notebook rodou e quebrou com `NameError`.
+Corrigi repondo as consultas e só então rodei de novo — e conferi que as duas
+continuavam retornando os mesmos números de antes.
+
+---
+
 ## O que ainda falta
 
-1. **O dono precisa compartilhar a pasta do Drive** como "qualquer pessoa com o link".
-   Enquanto ela responder 404, o download automático não roda — mas o pipeline inteiro
-   funciona com os CSVs locais, que é o que eu validei.
-
-2. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar:
+1. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar:
    - `duracao_dias` conta o dia de ida e o de volta?
    - `valor_total` desconta a devolução?
    - O custo médio por destino usa o primeiro destino da viagem?
 
-3. **Fazer a revisão final** antes da entrega: revisar o README, conferir os gráficos e
-   enviar o link no AVA. O pipeline já rodou do zero no ambiente real.
+2. **Fazer a revisão final** antes da entrega: revisar o README, conferir os gráficos e
+   enviar o link no AVA. O pipeline já rodou do zero no ambiente real, com o download
+   feito direto do Drive.
 
 ---
 
