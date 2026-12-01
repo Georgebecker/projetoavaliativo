@@ -47,30 +47,67 @@ def configurar_log():
 # ---------------------------------------------------------------------------
 # Download e extracao
 # ---------------------------------------------------------------------------
-def baixar_zip(destino: Path) -> Path:
+def extrair_id_do_link(texto: str) -> str:
     """
-    Baixa o ZIP do Google Drive para 'destino' e devolve o caminho do arquivo.
+    Aceita o ID puro ou o link inteiro e devolve so o ID.
 
-    Baixa primeiro num arquivo '.part' e so renomeia no fim. Analogia: e como
-    assar um bolo e so servir depois de pronto - se faltar ingrediente no meio
-    do caminho, ninguem come um bolo pela metade achando que esta bom.
+    Serve para o caso comum de colar 'https://drive.google.com/drive/folders/ABC'
+    no .env em vez do ID. Se nao parecer um link, devolve o texto como veio.
     """
-    if not config.DRIVE_FILE_ID or config.DRIVE_FILE_ID == ID_NAO_CONFIGURADO:
-        raise RuntimeError(
-            "DRIVE_FILE_ID nao configurado. Coloque o ID do ZIP no .env "
-            "(DRIVE_FILE_ID=...) ou deixe os quatro CSVs ja extraidos em "
-            f"{config.PASTA_CSV}."
+    import re
+
+    texto = (texto or "").strip()
+    achado = re.search(r"/(?:d|folders)/([A-Za-z0-9_-]{20,})", texto)
+    return achado.group(1) if achado else texto
+
+
+def procurar_zip_na_pasta(id_pasta: str):
+    """
+    Procura o primeiro arquivo .zip dentro de uma pasta publica do Drive.
+
+    Devolve o ID do arquivo, ou None se a pasta nao existir, nao for publica ou
+    nao tiver ZIP dentro. Nao levanta erro: quem chama decide a mensagem.
+    """
+    import re
+
+    try:
+        resposta = requests.get(
+            config.URL_LISTAR_PASTA_DRIVE.format(id=id_pasta), timeout=60
         )
+        if resposta.status_code != 200:
+            return None
+    except requests.RequestException:
+        return None
 
-    url = config.URL_DOWNLOAD_DRIVE.format(id=config.DRIVE_FILE_ID)
+    # Cada arquivo aparece como um link .../file/d/<ID>/view seguido do nome.
+    padrao = re.compile(
+        r'href="https://drive\.google\.com/file/d/([A-Za-z0-9_-]{20,})/view[^"]*"[^>]*>([^<]*)<'
+    )
+    for id_arquivo, nome in padrao.findall(resposta.text):
+        if nome.strip().lower().endswith(".zip"):
+            return id_arquivo
+    return None
+
+
+def baixar_arquivo(id_arquivo: str, destino: Path):
+    """
+    Baixa um ID do Drive para 'destino'.
+
+    Devolve None se deu certo, ou uma frase curta explicando o problema.
+    O arquivo so aparece com o nome final depois de validado: primeiro grava num
+    '.part', confere, e so entao renomeia. Analogia: e como servir um bolo so
+    depois de pronto - ninguem come um bolo pela metade achando que esta bom.
+    """
+    url = config.URL_DOWNLOAD_DRIVE.format(id=id_arquivo)
     destino.parent.mkdir(parents=True, exist_ok=True)
     arquivo_parcial = destino.with_name(destino.name + ".part")
 
-    registrador.info("Baixando o ZIP do Google Drive...")
     baixados = 0
     total = 0
     try:
         with requests.get(url, stream=True, timeout=120) as resposta:
+            if resposta.status_code == 404:
+                return "o Drive respondeu 404 (arquivo ou pasta nao encontrado)"
             resposta.raise_for_status()
             total = int(resposta.headers.get("Content-Length", 0) or 0)
             with open(arquivo_parcial, "wb") as arquivo:
@@ -79,27 +116,62 @@ def baixar_zip(destino: Path) -> Path:
                     baixados += len(pedaco)
     except requests.RequestException as erro:
         arquivo_parcial.unlink(missing_ok=True)
-        raise RuntimeError(f"Falha ao baixar o ZIP: {erro}") from erro
+        return f"falha de rede: {type(erro).__name__}"
 
     if total and baixados != total:
         arquivo_parcial.unlink(missing_ok=True)
-        raise RuntimeError(
-            f"Download incompleto: chegaram {baixados} de {total} bytes. "
-            "Rode o script novamente."
-        )
+        return f"download incompleto ({baixados} de {total} bytes)"
 
-    # Se o ID estiver errado, o Drive devolve uma pagina HTML de erro, nao o ZIP.
+    # Se o ID for de pasta ou estiver errado, o Drive devolve uma pagina HTML.
     if not zipfile.is_zipfile(arquivo_parcial):
         arquivo_parcial.unlink(missing_ok=True)
-        raise RuntimeError(
-            "O arquivo baixado nao e um ZIP valido. Confira o DRIVE_FILE_ID e "
-            "se o arquivo esta compartilhado como 'qualquer pessoa com o link'."
-        )
+        return "o conteudo baixado nao e um ZIP"
 
     arquivo_parcial.replace(destino)
-    tamanho_mb = destino.stat().st_size / (1024 * 1024)
-    registrador.info("ZIP baixado: %s (%.1f MB)", destino, tamanho_mb)
-    return destino
+    return None
+
+
+def baixar_zip(destino: Path) -> Path:
+    """
+    Baixa o ZIP do Google Drive para 'destino' e devolve o caminho do arquivo.
+
+    Tenta duas coisas, nesta ordem: (1) o ID como arquivo; (2) se nao for um
+    ZIP, procura o .zip dentro daquela que seria uma pasta. Assim o link de
+    pasta que o enunciado fornece tambem funciona, desde que esteja publico.
+    """
+    id_configurado = extrair_id_do_link(config.DRIVE_FILE_ID)
+    if not id_configurado or id_configurado == ID_NAO_CONFIGURADO:
+        raise RuntimeError(
+            "DRIVE_FILE_ID nao configurado. Coloque o ID do ZIP (ou o link da "
+            f"pasta) no .env, ou deixe os quatro CSVs ja extraidos em {config.PASTA_CSV}."
+        )
+
+    registrador.info("Baixando o ZIP do Google Drive...")
+    motivo = baixar_arquivo(id_configurado, destino)
+    if motivo is None:
+        tamanho_mb = destino.stat().st_size / (1024 * 1024)
+        registrador.info("ZIP baixado: %s (%.1f MB)", destino, tamanho_mb)
+        return destino
+
+    registrador.info("O ID informado nao devolveu um ZIP (%s).", motivo)
+    registrador.info("Procurando um .zip dentro da pasta %s...", id_configurado)
+    id_do_zip = procurar_zip_na_pasta(id_configurado)
+    if id_do_zip:
+        motivo = baixar_arquivo(id_do_zip, destino)
+        if motivo is None:
+            tamanho_mb = destino.stat().st_size / (1024 * 1024)
+            registrador.info("ZIP baixado da pasta: %s (%.1f MB)", destino, tamanho_mb)
+            return destino
+
+    raise RuntimeError(
+        "Nao foi possivel baixar o ZIP do Google Drive "
+        f"(motivo: {motivo}). Confira:\n"
+        "  1. o arquivo (ou a pasta) esta compartilhado como 'qualquer pessoa com o link'?\n"
+        "  2. se o link e de PASTA, use o ID da pasta; se e de ARQUIVO, o ID fica "
+        "entre /d/ e /view;\n"
+        f"  3. alternativa: extraia os CSVs manualmente em {config.PASTA_CSV} e "
+        "rode o script de novo (ele pula o download)."
+    )
 
 
 def extrair_zip(arquivo_zip: Path, pasta_destino: Path) -> None:
