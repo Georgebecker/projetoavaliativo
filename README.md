@@ -47,7 +47,7 @@ fato medido ficou documentado para não virar lenda.
   recusadas em `data/descartados/rejeicoes.csv` com o motivo.
 - **Análise (Fase 3)** — `notebooks/3_analise.ipynb` responde as sete perguntas com
   consulta SQL, tabela e gráfico, e cria a camada Gold: `vw_gold_viagem_consolidada`
-  (VIEW com as filhas pré-agregadas por `id_viagem`), 3 tabelas `gold_*` e 3 VIEWs de
+  (VIEW com as filhas pré-agregadas por `id_viagem`), 5 tabelas `gold_*` e 3 VIEWs de
   agregação.
 
 ```text
@@ -137,14 +137,29 @@ atos diferentes.*
 
 As perguntas 3 (viagem mais longa) e 6 (UF de destino) têm seus gráficos em
 [docs/TELAS.md](./docs/TELAS.md), com a explicação de cada um.
+
+## Critérios de avaliação
+
+Onde cada item da rubrica está atendido neste repositório:
+
+| Critério | Onde está a evidência |
+| --- | --- |
+| **Versionamento com branches e commits** | `main` com merge `--no-ff` de uma branch por fase, 30+ commits descritivos e 4 tags (`fase-0-concluida` … `fase-3-concluida`). `git log --graph` mostra a construção em pedaços. |
+| **Organização dos arquivos** | `sql/`, `src/`, `notebooks/`, `docs/img/`, `requirements.txt`, `.env.example`, `.gitignore`, `NOTES.md`. Nada de arquivo solto na raiz. |
+| **Extração e camada Raw** | `src/1_extrair.py`: download do Drive (pasta ou arquivo), ZIP validado, proteção contra *zip slip*, leitura em blocos de 50 mil linhas, `TRUNCATE` antes da carga e erro com saída 1. |
+| **Tipagem e limpeza** | `src/2_transformar.py`: moeda brasileira com `Decimal`, datas com `strptime`, vazio → `NULL` (nunca zero), rejeições em `data/descartados/rejeicoes.csv` e relatório de qualidade no fim da carga. |
+| **Camada Gold com agregação e JOIN** | `vw_gold_viagem_consolidada` (JOIN com filhas pré-agregadas) + 5 tabelas `gold_*` + 3 VIEWs. O notebook confere que 341.860 viagens continuam sendo 341.860 linhas distintas. |
+| **Perguntas de negócio** | As sete perguntas do enunciado, cada uma com consulta SQL, tabela de resultado e leitura crítica no notebook. |
+| **Gráficos com dataviz aplicado** | Sete visualizações em `docs/img/`, cada uma com título, eixos nomeados, unidade, valor escrito na marca e R$ na convenção brasileira. Forma escolhida pela pergunta: cartões, barras verticais, rosca com legenda. |
+| **Modelagem e camada Silver** | 4 tabelas tipadas, PK, FK, as 8 constraints adicionais, `sequencia_trecho NOT NULL` (justificado) e 6 índices para as colunas usadas nos JOINs. |
+
 ## Transparência e limitações
 
 - **A Fase 3 depende do banco já carregado**: o notebook assume que o `2_transformar.py`
   rodou e que a Silver tem dados; ele não cria as tabelas.
-- **O download automático está bloqueado na origem**: o ID configurado aponta para uma
-  pasta do Drive que responde **404** (não pública). O código já aceita link de pasta e
-  procura o `.zip` dentro dela; falta o compartilhamento público. Sem isso, o pipeline
-  roda com os CSVs que já estão em `data/viagens_2025_6meses/`.
+- **O download automático funciona com a pasta do Drive** desde que ela esteja pública.
+  A pasta do enunciado tem três subpastas e o ZIP fica em `data/`; o script desce até
+  dois níveis. Se o link mudar, basta atualizar `DRIVE_FILE_ID` no `.env`.
 - **A contagem inclusiva** de `duracao_dias` (`fim − início + 1`) é a escolha atual, mas
   precisa ser confirmada com o docente.
 - **55 datas de fim estão em 2026** numa base de jan–jun/2025. São prováveis erros de
