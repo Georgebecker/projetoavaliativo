@@ -492,6 +492,43 @@ três defeitos estavam invisíveis no fonte e óbvios no PNG.
 
 ---
 
+## Passo 13 — Licença, branches e fonte dos dados no README
+
+*Registrado em 01/12/2026, das 12:29 às 13:12 · commits `c32c904`, `af77cc0`, `83ee1fa`, `22a1a75`, `0c917d5` e o de limpeza do config*
+
+**O que eu fiz:** a entrega estava pronta, então voltei ao README pensando como quem
+avalia — "esta informação está aqui?".
+
+**Quatro coisas que faltavam:**
+
+1. **Data e hora em cada passo do diário.** O `NOTES.md` só tinha a data. Acrescentei o
+   horário e o hash de cada commit, e uma linha do tempo no fim. É o tipo de detalhe que
+   responde "quando isto foi feito?" sem precisar abrir o `git log`.
+2. **A licença não estava explicada.** O badge dizia "todos os direitos reservados", mas
+   ninguém sabia por quê. Agora o README explica: é para proteger minha autoria **e**
+   proteger o colega de cometer plágio — o enunciado avisa que isso dá nota zero.
+   O texto completo foi para `LICENSE.txt`, e o `LICENSE` antigo saiu, para não ter dois
+   arquivos dizendo a mesma coisa.
+3. **As branches não estavam citadas.** O critério de avaliação pede versionamento com
+   branches; eu tinha sete, mas nenhuma documentada. Criei a tabela "Branches e fases"
+   com o que cada uma entregou, quantos commits levou e o merge que a fechou.
+4. **O link do Drive não aparecia.** O README citava `DRIVE_FILE_ID` três vezes e nunca
+   mostrava de onde vêm os dados — que é item obrigatório do enunciado. Virou a seção
+   "Fonte dos dados", com o link da pasta, o nome do ZIP, o período e as contagens.
+
+**Uma surpresa ao limpar o código:** o `config.py` tinha o **link completo do Drive
+escrito dentro dele**, como valor padrão do `DRIVE_FILE_ID`. Funcionava, mas contraria a
+regra de que configuração vive no `.env`. Troquei o padrão por vazio e apaguei a constante
+`ID_NAO_CONFIGURADO`, que era redundante — se o `.env` não tem valor, a variável já chega
+vazia. Testei os dois caminhos: sem ID o script para com mensagem clara; com ID lê do
+`.env`.
+
+**O que eu aprendi:** documentar não é escrever mais, é responder às perguntas de quem lê.
+Eu tinha um README bonito e ainda assim faltava o link da fonte — porque eu sabia de onde
+vinham os dados e esqueci que quem lê não sabe.
+
+---
+
 ## O que ainda falta
 
 1. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar:
@@ -542,7 +579,7 @@ Todos os commits, na ordem em que aconteceram. A hora é do **commit local** —
 GitHub vem alguns segundos depois, então as duas podem divergir por um ou dois minutos.
 
 Gerado com `git log --pretty=format:"%ad|%h|%s" --date=format:"%d/%m %H:%M" --reverse`.
-São 34 commits.
+São 40 commits.
 
 | Quando | Commit | O que foi |
 | --- | --- | --- |
@@ -580,6 +617,12 @@ São 34 commits.
 | 01/12 11:43 | `e6fdb09` | docs: agradecer a cessao dos dados para fins educacionais |
 | 01/12 11:58 | `7a33366` | fix: corrigir eixo, destaque e escala dos graficos |
 | 01/12 11:59 | `22bd141` | docs: agradecer ao professor Clebson Souza |
+| 01/12 12:29 | `c32c904` | docs: registrar data e hora em cada passo do diario |
+| 01/12 12:30 | `af77cc0` | docs: deixar o DRIVE_FILE_ID no .env.example |
+| 01/12 12:32 | `83ee1fa` | docs: trocar LICENSE por LICENSE.txt e explicar o motivo da licenca |
+| 01/12 12:33 | `22a1a75` | docs: documentar as branches e as fases no README |
+| 01/12 12:34 | `0c917d5` | docs: documentar a fonte dos dados com o link da pasta do Drive |
+| 01/12 13:11 | `695f548` | refactor: tirar o link do Drive de dentro do config.py |
 
 ---
 

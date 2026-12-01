@@ -60,6 +60,14 @@ carregar_env()
 # ---------------------------------------------------------------------------
 # Credenciais do PostgreSQL (vem do .env)
 # ---------------------------------------------------------------------------
+# Nenhuma senha esta escrita aqui: todas vem do .env ou da variavel de ambiente.
+# O padrao de `password` e vazio de proposito - se faltar, a conexao falha com
+# mensagem clara, em vez de usar uma senha que ficou esquecida no codigo.
+#
+# Isso e o que separa um projeto que pode ser publicado de um que vaza credencial:
+# o codigo vai para o GitHub, o .env nao. Senha escrita no codigo entra no
+# historico do Git e nao sai mais - e o historico e publico.
+#
 # O banco escolhido foi o PostgreSQL: o driver psycopg2 ja estava instalado e,
 # nele, o TRUNCATE e transacional (da para desfazer uma carga que deu errado).
 POSTGRES_CONFIG = {
@@ -81,8 +89,47 @@ ANO = "2025"
 # Como obter: no Drive clique em "Compartilhar" -> "Qualquer pessoa com o link";
 # o link fica .../file/d/ESTE_TRECHO_E_O_ID/view -> copie o ID e cole no .env.
 #
-# O padrao vazio e proposital: nenhum ID fica escrito no codigo. Se o .env nao
-# for preenchido, o 1_extrair.py avisa em vez de baixar o arquivo errado.
+# POR QUE NAO DEIXAR ENDERECO, ACESSO OU CHAVE ESCRITO NO CODIGO
+# ---------------------------------------------------------------
+# A tentacao e grande: escrever o link direto aqui "funciona" e o programa roda
+# sem configurar nada. Mas isso e uma ma pratica de seguranca, por quatro
+# motivos concretos:
+#
+# 1. CODIGO VAI PARA O GITHUB, E GITHUB TEM MEMORIA.
+#    Um valor colado no codigo entra no commit e fica no historico para sempre.
+#    Apagar depois nao resolve: o commit antigo continua la, e o valor e
+#    recuperavel por qualquer pessoa. Chave exposta e chave queimada - a unica
+#    saida e revogar na origem.
+#
+# 2. O MESMO ARQUIVO VAI PARA MAQUINAS DIFERENTES.
+#    Meu computador e a maquina do professor nao tem os mesmos caminhos nem as
+#    mesmas credenciais. Se o valor esta no codigo, cada pessoa precisa EDITA-LO
+#    para rodar - e ai o arquivo modificado vira conflito no Git, alem de risco
+#    de alguem commitar a propria senha sem perceber.
+#
+# 3. NAO DA PARA SEPARAR O QUE E SEGREDO DO QUE NAO E.
+#    O ID desta pasta e publico, mas a senha do banco no mesmo projeto NAO e.
+#    Se o padrao aceito e "escreve direto no codigo", uma senha acaba entrando
+#    junto, porque a linha fica igual as outras e ninguem repara na revisao.
+#
+# 4. QUEM LE O CODIGO NAO SABE DE ONDE VEM O VALOR.
+#    Com o .env, o valor tem um lugar unico e visivel: o arquivo de configuracao.
+#    Ao ver `os.environ.get("DRIVE_FILE_ID")`, qualquer pessoa entende que existe
+#    uma configuracao externa - e vai procurar o .env.example para saber o que
+#    precisa preencher.
+#
+# POR ISSO O VALOR MORA NO .env
+# -----------------------------
+# - O .env esta no .gitignore: o valor nunca entra no repositorio.
+# - O .env.example fica versionado, SEM valores secretos, servindo de modelo.
+# - O valor pode ser trocado sem tocar em uma linha de codigo.
+# - Cada maquina tem o seu .env, com as credenciais dela.
+# - Quem clona o projeto sabe que existe algo a configurar.
+#
+# Regra pratica: se o valor muda de maquina para maquina, ou se expor ele causa
+# dano, ele nao pertence ao codigo. Aqui o padrao fica VAZIO de proposito: se o
+# .env nao for preenchido, o 1_extrair.py para e explica o que fazer, em vez de
+# baixar o arquivo errado em silencio.
 DRIVE_FILE_ID = os.environ.get("DRIVE_FILE_ID", "").strip()
 
 # Endereco usado para baixar arquivos grandes do Drive. O "confirm=t" pula a
