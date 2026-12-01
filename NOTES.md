@@ -80,9 +80,8 @@ código bonito que não funciona.
 tabelas.
 
 **Por que PostgreSQL e não MySQL:** dois motivos bem práticos. Primeiro, o driver
-(`psycopg2`) já estava instalado na minha máquina. Segundo, no PostgreSQL o `TRUNCATE`
-funciona dentro de transação: se a carga der errado no meio, eu consigo desfazer. No MySQL
-não. Como eu vou apagar e recarregar os dados várias vezes, isso vale ouro.
+(`psycopg2`) já estava instalado na minha máquina. Segundo, no PostgreSQL também já estava instalado e foi o que foi estudado em aula, e o `TRUNCATE`
+funciona dentro de transação: se a carga der errado no meio, eu consigo desfazer. No MySQL (que nao vimos em aula, mas tinha ja instalado a versao 8 ) não. Como eu vou apagar e recarregar os dados várias vezes, isso vale ouro.
 
 **A diferença entre a Raw e a Silver, explicada como eu entendi:**
 
@@ -275,6 +274,48 @@ dia eu quebrar alguma coisa, sei exatamente onde procurar.
 
 ---
 
+## Passo 8 — Rodei tudo no banco de verdade
+
+**O que eu fiz:** em vez de confiar só no banco temporário que eu criei para testar,
+rodei o pipeline inteiro no meu PostgreSQL de verdade (porta 5432, database
+`transparencia`).
+
+**Antes de mexer, eu olhei:** o banco `transparencia` já existia, mas estava **vazio** —
+nenhuma tabela. Se tivesse tabela de outro projeto lá dentro, eu teria parado e
+perguntado antes de rodar qualquer `DROP`.
+
+**Ordem que eu segui:**
+
+1. `sql/0_criar_banco.sql` → 8 tabelas criadas
+2. `1_extrair.py` → camada Raw carregada
+3. `2_transformar.py` → camada Silver carregada
+4. `3_analise.ipynb` → perguntas, gráficos e camada Gold
+
+**Os números deram exatamente iguais aos do teste anterior:**
+
+| Etapa | Resultado |
+| --- | --- |
+| Raw | 341.860 + 606.916 + 167.260 + 763.349 |
+| Silver | as mesmas quatro contagens, **zero recusas** |
+| `valor_total` somado | R$ 1.188.144.731,13 |
+| Gold | 3 tabelas (35, 4 e 216 linhas) |
+| Notebook | **0 falhas** |
+
+**O que eu conferi no banco depois de rodar:** com uma consulta no catálogo, vi as 11
+tabelas (8 do projeto + 3 da Gold) e as 3 VIEWs. As VIEWs `vw_gold_*` aparecem como
+tipo `VIEW`, e as `gold_*` como `BASE TABLE` — é a prova de que a Gold existe das duas
+formas, como o enunciado pede.
+
+**O que aprendi:** rodar duas vezes em ambientes diferentes é o teste que separa "deu
+certo na minha máquina" de "funciona". Deu o mesmo número nas duas vezes, então o
+pipeline é confiável.
+
+**Um detalhe que me confundiu:** o terminal mostrava `Minist�rio` e eu achei que o
+banco tinha gravado errado. Não tinha. O valor no banco está certo em UTF-8; era só o
+console do Windows que não sabia exibir o acento. Conferi pelos bytes, não pelo olho.
+
+---
+
 ## O que ainda falta
 
 1. **O dono precisa compartilhar a pasta do Drive** como "qualquer pessoa com o link".
@@ -286,8 +327,8 @@ dia eu quebrar alguma coisa, sei exatamente onde procurar.
    - `valor_total` desconta a devolução?
    - O custo médio por destino usa o primeiro destino da viagem?
 
-3. **Fazer a revisão final** antes da entrega: rodar o pipeline do zero, conferir os
-   gráficos, revisar o README e enviar o link no AVA.
+3. **Fazer a revisão final** antes da entrega: revisar o README, conferir os gráficos e
+   enviar o link no AVA. O pipeline já rodou do zero no ambiente real.
 
 ---
 
