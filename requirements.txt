@@ -11,6 +11,9 @@ requests==2.34.2
 # Analise e graficos do notebook 3_analise.ipynb
 pandas==3.0.3
 matplotlib==3.11.2
+# O notebook usa create_engine (motor do pandas), por isso o SQLAlchemy
+# precisa estar declarado: sem ele o 3_analise.ipynb nao roda.
+SQLAlchemy==2.1.4
 
 # Execucao do notebook (kernel do Jupyter)
 ipykernel==7.4.0

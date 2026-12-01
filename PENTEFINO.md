@@ -81,6 +81,15 @@ Não foi só conferência — três correções saíram daqui:
 | Eixo de valores no eixo errado no gráfico vertical | Eixo acompanha a orientação |
 | Link do Drive escrito dentro do `config.py` | Padrão vazio; valor só no `.env` |
 
+### Segunda rodada (15:27): o que faltava para quem clona
+
+| Problema | Impacto | Correção |
+| --- | --- | --- |
+| `SQLAlchemy` não estava no `requirements.txt`, mas o notebook usa `create_engine` | Quem rodasse `pip install -r requirements.txt` e abrisse o notebook **quebraria** no primeiro `import` | Declarado, com comentário explicando por que está ali |
+| *Topics* do repositório vazios no GitHub | O README sugeria as tags, mas elas não existiam no repositório | Os 7 topics foram aplicados |
+
+O primeiro é o tipo de erro que o pente fino existe para pegar: **na minha máquina funcionava**, porque a biblioteca já estava instalada de outro projeto. A falha só apareceria na máquina de outra pessoa — provavelmente a do professor.
+
 ## Limitações desta verificação
 
 - Usei o **banco já carregado**, não uma execução nova do pipeline (o processo é demorado

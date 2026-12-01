@@ -303,6 +303,8 @@ O texto completo está em [LICENSE.txt](./LICENSE.txt).
 
 ## Tags sugeridas
 
+Estas tags já estão aplicadas como *topics* do repositório:
+
 ```text
 python
 postgresql
