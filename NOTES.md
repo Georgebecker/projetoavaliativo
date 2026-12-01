@@ -23,8 +23,9 @@ commit exato em que ela fechou.
 **Como conferir essas tags:**
 
 ```powershell
-git tag -n1                    # lista as quatro tags e a mensagem de cada uma
+git tag -n1                    # lista as tags e a mensagem de cada uma
 git show fase-3-concluida      # mostra o commit exato em que a fase fechou
+git show v1.0-mvp-completo     # a versao de entrega, com tudo validado
 ```
 
 ---
