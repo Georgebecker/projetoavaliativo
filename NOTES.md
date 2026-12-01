@@ -1,0 +1,87 @@
+# NOTES — decisões e aprendizados do projeto
+
+Registro cronológico do que foi feito, do que foi medido e do que foi decidido.
+Cada entrada corresponde a um commit no repositório.
+
+---
+
+## 30/11/2026 — Passo 1: repositório criado e dados protegidos
+
+**O que aprendi:** `.gitignore` não é burocracia. Os quatro CSVs somam cerca de 480 MB;
+se entrassem no Git, o repositório ficaria inutilizável e o push falharia. O `.env` com a
+senha do banco também nunca pode ser versionado.
+
+**O que foi feito:** `git init` na branch `main`; `.gitignore` passou a ignorar `.env`,
+`data/`, `*.zip`, `*.csv` e lixo de Python. Conferido com `git check-ignore`: `.env` e
+`data/` ficam de fora, `.env.example` continua versionado.
+
+---
+
+## 30/11/2026 — Passo 2: diagnóstico do material disponível
+
+Este passo não escreveu código de pipeline: só leu e mediu. Nada aqui é suposição do
+enunciado — os números abaixo saíram da leitura real dos arquivos.
+
+### Ambiente confirmado
+
+| Item | Situação |
+| --- | --- |
+| Python | 3.14.6 |
+| Bibliotecas já instaladas | pandas 3.0.3, matplotlib 3.11.2, psycopg2-binary 2.9.13, requests 2.34.2, SQLAlchemy 2.1.4, python-dotenv 1.2.2, tqdm 4.68.3 |
+| Biblioteca ausente | `mysql-connector-python` (necessária apenas se o banco escolhido for MySQL) |
+| MySQL | serviço `MySQL80` em execução, porta 3306 aberta |
+| PostgreSQL | serviço `postgresql-x64-18` em execução, porta 5432 aberta |
+| Git | 2.54.0; identidade configurada (Georgebecker) |
+
+### Arquivos encontrados
+
+- Já existem: `config.py` e `banco.py` em **duas versões** (`_MySQL/` e `_PostgreSQL/`),
+  `.env.example` na raiz e um em cada pasta de banco, `.gitignore`, `README.md`.
+- Ainda **não existem**: `requirements.txt`, `0_criar_banco.sql`, `1_extrair.py`,
+  `2_transformar.py`, `3_analise.ipynb`.
+- Os quatro CSVs já estão baixados em `data/viagens_2025_6meses/`, mas o download
+  automático continua sendo requisito e continua sem `DRIVE_FILE_ID`.
+
+### Medições nos CSVs (leitura integral, sem alterar nada)
+
+| Arquivo | Linhas | Colunas | Viagens distintas |
+| --- | --- | --- | --- |
+| `2025_Viagem.csv` | 341.860 | 22 | 341.860 (uma linha por viagem) |
+| `2025_Pagamento.csv` | 606.916 | 10 | 323.392 |
+| `2025_Passagem.csv` | 167.260 | 19 | 91.770 |
+| `2025_Trecho.csv` | 763.349 | 14 | 290.259 |
+
+Fatos que mudam decisões de implementação:
+
+1. **Formato dos valores**: todos os campos monetários vêm como `1234,56` (decimal com
+   vírgula). Nenhum caso com separador de milhar, nenhum negativo, nenhum vazio. O parser
+   ainda precisa tratar milhar — o enunciado pede — mas hoje não há ocorrência real.
+2. **Datas**: todas em `DD/MM/AAAA`; nenhuma data de início/fim nula na viagem e nenhum
+   caso de fim anterior ao início.
+3. **Recorte temporal**: inícios de janeiro a junho de 2025 (26.866 + 44.808 + 63.949 +
+   61.391 + 73.372 + 71.474). Existem **55 datas de fim em 2026**, o que sugere erro de
+   digitação na fonte — precisa ser medido na Silver e tratado de forma explícita.
+4. **Integridade referencial**: nenhuma linha filha órfã. Mas há viagens sem filhos:
+   18.468 sem pagamento, 250.090 sem passagem e 51.601 sem trecho. Conclusão prática:
+   a Gold **tem** que usar `LEFT JOIN` e nunca somar linhas de tabelas filhas sem
+   pré-agregar por `id_viagem`.
+5. **`id_viagem`**: sempre 19 caracteres, sem repetição em `2025_Viagem.csv`.
+6. **Cabeçalho com espaço sobrando**: `"Identificador do processo de viagem "` no
+   `2025_Trecho.csv`. Precisa de `strip()` no nome da coluna, senão o mapeamento falha.
+7. **Campos vazios que precisam de regra explícita**: `Cargo` (127.931), `CPF viajante`
+   (2.566), `Motivo` (1); códigos de órgão no pagamento (20); UFs de origem/destino na
+   passagem (5.196 / 6.243) e no trecho (14.770 / 14.742); `Data da emissão/compra` (664).
+8. **Vocabulário real**: `Tipo de pagamento` tem 4 valores (DIÁRIAS, PASSAGEM,
+   RESTITUIÇÃO, Serviço correlato: seguro); `Meio de transporte` do trecho tem 8, e um
+   deles é literalmente `Inválido` (26.659 linhas); o da passagem tem 3.
+9. **Órgãos**: 35 órgãos superiores e 207 órgãos solicitantes na viagem; 216 órgãos
+   pagadores no pagamento. São campos diferentes — a pergunta 1 e a pergunta 7 não são
+   a mesma coisa.
+
+### Pendências que dependem de decisão do dono
+
+- Banco: MySQL ou PostgreSQL (os dois estão rodando na máquina).
+- `DRIVE_FILE_ID` do ZIP no Google Drive.
+- Regra de `duracao_dias`: diferença entre datas ou contagem inclusiva.
+- Composição de `valor_total`: soma dos quatro componentes ou desconto da devolução.
+- Definição de "destino" para o custo médio: campo `Destinos` da viagem ou destino do trecho.
