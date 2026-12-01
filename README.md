@@ -141,8 +141,10 @@ As perguntas 3 (viagem mais longa) e 6 (UF de destino) têm seus gráficos em
 
 - **A Fase 3 depende do banco já carregado**: o notebook assume que o `2_transformar.py`
   rodou e que a Silver tem dados; ele não cria as tabelas.
-- **O download automático depende do `DRIVE_FILE_ID`**, que ainda não foi configurado.
-  Sem ele, o script usa os CSVs já extraídos localmente.
+- **O download automático está bloqueado na origem**: o ID configurado aponta para uma
+  pasta do Drive que responde **404** (não pública). O código já aceita link de pasta e
+  procura o `.zip` dentro dela; falta o compartilhamento público. Sem isso, o pipeline
+  roda com os CSVs que já estão em `data/viagens_2025_6meses/`.
 - **A contagem inclusiva** de `duracao_dias` (`fim − início + 1`) é a escolha atual, mas
   precisa ser confirmada com o docente.
 - **55 datas de fim estão em 2026** numa base de jan–jun/2025. São prováveis erros de
