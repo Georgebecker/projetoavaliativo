@@ -115,3 +115,48 @@ merge `--no-ff` na `main`.
 
 **O que ficou fora de propósito:** os ~480 MB de CSV e o `.env` com a senha do banco.
 Quem clonar o repositório baixa os dados pelo próprio `1_extrair.py`.
+
+---
+
+## 30/11/2026 — Passo 4: pipeline validado de ponta a ponta
+
+**O que aprendi:** rodar de verdade muda tudo. Três afirmações que eu tinha escrito antes
+de executar estavam erradas, e só a execução mostrou:
+
+| O que eu suporia | O que os dados disseram |
+| --- | --- |
+| O seguro é o pagamento de maior valor médio | DIÁRIAS lidera, com R$ 2.078,28 |
+| O maior pagador é uma universidade federal | É o Fundo Nacional de Segurança Pública |
+| A viagem mais longa é um caso interessante | Tem 384 dias e custo de R$ 0,00 |
+
+**Números medidos nesta execução:**
+
+| Etapa | Resultado |
+| --- | --- |
+| Raw (as quatro cargas) | 341.860 + 606.916 + 167.260 + 763.349 linhas |
+| Silver | as mesmas quatro contagens, **zero linhas recusadas** |
+| `valor_total` somado | R$ 1.188.144.731,13 |
+| `duracao_dias` | mínimo 1, máximo 384 |
+| Gold | 3 tabelas (`gold_custo_por_orgao` 35, `gold_pagamento_por_tipo` 4, `gold_custo_por_orgao_pagador` 216) e 3 VIEWs |
+| Notebook | 33 células, 0 falhas na execução |
+
+**Como a validação foi feita:** um cluster PostgreSQL 18 temporário, criado com `initdb`
+na pasta de temporários e ouvindo numa porta separada. O `sql/0_criar_banco.sql` rodou
+inteiro (8 tabelas, 22 constraints conferidas no catálogo `pg_constraint`), depois o
+`1_extrair.py` e o `2_transformar.py`, e por fim o notebook executado pelo `nbclient`.
+
+**Achados que viraram decisão:**
+
+1. **3 viagens têm `valor_total` negativo** (pior caso −R$ 30,27), todas com situação
+   "Realizada". Devolução maior que o custo é possível; por isso não existe `CHECK >= 0`
+   em `valor_total` — só em `valor_diarias`, como o enunciado pede.
+2. **55 viagens têm `data_fim` em 2026**, e a mais longa tem 384 dias com custo R$ 0,00.
+   São erros da fonte, não da transformação. A linha entra na Silver; o notebook explica.
+3. **O fan-out foi medido, não temido:** `vw_gold_viagem_consolidada` devolve
+   341.860 linhas para 341.860 viagens distintas — o JOIN não multiplicou nada.
+4. **Acentos estão corretos no banco.** O que aparecia como `Minist�rio` no terminal era
+   só o console; o valor gravado é UTF-8 válido (`4d696e697374c3a972696f` = "Ministério").
+
+**Capturas de tela:** a validação rodou sem interface gráfica (headless), então não há
+print da tela do notebook. No lugar disso, o próprio notebook exporta os sete gráficos
+reais para `docs/img/` — são saídas do código, não reconstruções.

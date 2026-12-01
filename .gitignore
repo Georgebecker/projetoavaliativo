@@ -28,3 +28,6 @@ venv/
 # ---- Saidas geradas pelo projeto ----
 saidas/
 *.log
+
+# ---- Configuracao local do editor ----
+.vscode/

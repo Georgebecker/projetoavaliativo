@@ -19,7 +19,7 @@ mais" sem abrir 1,8 milhão de linhas no Excel.
 | Campo | Valor |
 |---|---|
 | **Propósito** | Pipeline Medallion (Raw, Silver, Gold) sobre os dados de viagens a serviço de 2025 |
-| **Maturidade** | Em desenvolvimento — Fases 0, 1 e 2 escritas; Fase 3 (análise) em andamento |
+| **Maturidade** | MVP — Fases 0 a 3 escritas e testadas ponta a ponta sobre os dados reais |
 | **O que está sendo treinado** | Modelagem relacional, carga em blocos, conversão de dados brasileiros, SQL analítico e versionamento |
 | **Quem usaria** | Quem precisa auditar gastos de viagem por órgão, destino ou tipo de pagamento |
 
@@ -45,7 +45,10 @@ fato medido ficou documentado para não virar lenda.
 - **Transformação (Fase 2)** — `src/2_transformar.py` converte moeda e data, valida a FK
   antes de inserir as filhas, calcula `valor_total` e `duracao_dias`, e grava as linhas
   recusadas em `data/descartados/rejeicoes.csv` com o motivo.
-- **Análise (Fase 3)** — `notebooks/3_analise.ipynb`: em construção.
+- **Análise (Fase 3)** — `notebooks/3_analise.ipynb` responde as sete perguntas com
+  consulta SQL, tabela e gráfico, e cria a camada Gold: `vw_gold_viagem_consolidada`
+  (VIEW com as filhas pré-agregadas por `id_viagem`), 3 tabelas `gold_*` e 3 VIEWs de
+  agregação.
 
 ```text
 projetoavaliativo/
@@ -91,16 +94,63 @@ python 2_transformar.py
 O `1_extrair.py` pula o download se os quatro CSVs já estiverem em
 `data/viagens_2025_6meses/` — útil para quem só quer reprocessar.
 
+## Resultados
+
+O pipeline rodou de ponta a ponta sobre os dados reais: **341.860 viagens**,
+**606.916 pagamentos**, **167.260 passagens** e **763.349 trechos**, com **zero linhas
+recusadas** na transformação. O custo somado das viagens é **R$ 1.188.144.731,13**.
+
+### Os cinco órgãos com maior custo total
+
+![Barras horizontais com os cinco ministérios de maior custo total de viagens](docs/img/01-custo-por-orgao.png)
+
+*O Ministério da Justiça e Segurança Pública lidera com R$ 486,9 milhões em 75.742
+viagens — quase três vezes o segundo colocado.*
+
+### Os três destinos com maior custo médio por viagem
+
+![Barras horizontais com Jacareacanga/PA, Tucumã/PA e Bonn/Alemanha](docs/img/02-custo-medio-destino.png)
+
+*Jacareacanga e Tucumã ficam no Pará, em áreas de difícil acesso na Amazônia; Bonn é o
+caso internacional. O ranking exige no mínimo 30 viagens por destino.*
+
+### Tipo de pagamento com maior valor médio
+
+![Barras horizontais com o valor médio de cada tipo de pagamento](docs/img/04-valor-medio-tipo-pagamento.png)
+
+*DIÁRIAS tem a maior média (R$ 2.078,28) e também 70% de tudo que foi pago.*
+
+### Meio de transporte mais usado nos trechos
+
+![Barras horizontais com a contagem de trechos por meio de transporte](docs/img/05-trechos-meio-transporte.png)
+
+*Veículo Oficial domina com 386.424 trechos: deslocamento curto não gera passagem, gera
+trecho com carro do órgão.*
+
+### Órgão que pagou o maior valor total
+
+![Barras horizontais com os dez órgãos pagadores de maior valor total](docs/img/07-total-orgao-pagador.png)
+
+*O Fundo Nacional de Segurança Pública pagou R$ 278,5 milhões. Note que ele não é o mesmo
+órgão que lidera o custo na pergunta 1: autorizar a viagem e executar o pagamento são
+atos diferentes.*
+
+As perguntas 3 (viagem mais longa) e 6 (UF de destino) têm seus gráficos em
+[docs/TELAS.md](./docs/TELAS.md), com a explicação de cada um.
+
 ## Transparência e limitações
 
-- **A Fase 3 ainda não existe.** Não há notebook, gráfico nem camada Gold neste
-  repositório ainda; o README não vai fingir o contrário.
+- **A Fase 3 depende do banco já carregado**: o notebook assume que o `2_transformar.py`
+  rodou e que a Silver tem dados; ele não cria as tabelas.
 - **O download automático depende do `DRIVE_FILE_ID`**, que ainda não foi configurado.
   Sem ele, o script usa os CSVs já extraídos localmente.
 - **A contagem inclusiva** de `duracao_dias` (`fim − início + 1`) é a escolha atual, mas
   precisa ser confirmada com o docente.
 - **55 datas de fim estão em 2026** numa base de jan–jun/2025. São prováveis erros de
   digitação na fonte; a viagem entra na Silver, mas o caso é registrado.
+- **3 viagens têm `valor_total` negativo** (o pior: −R$ 30,27), porque a devolução superou
+  o custo. É dado real, não erro de conversão — por isso não existe `CHECK >= 0` em
+  `valor_total`.
 - **A camada Raw não tem constraint por exigência do enunciado**, então ela aceita
   qualquer texto — a validação mora toda na Silver.
 
