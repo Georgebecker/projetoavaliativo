@@ -185,6 +185,13 @@ Onde cada item da rubrica está atendido neste repositório:
 
 ## Agradecimentos
 
+**Nota de Agradecimento:** Pelos conhecimentos compartilhados neste curso Análise de Dados
+com Python [T7] pelo Professor Clebson Souza, que pacientemente nos guiou neste pequeno
+trecho desta longa caminhada (SENAI/SC – Programa SCTEC).
+
+- LinkedIn: [clébson-freire](https://www.linkedin.com/in/cl%C3%A9bson-freire-b29669160/)
+- GitHub: [ClebsonSouza](https://github.com/ClebsonSouza?tab=repositories)
+
 **Nota de Agradecimento:** Os dados utilizados neste Projeto de análise foram gentilmente
 cedidos para fins educacionais pela mentora Amanda Carvalheira Ribeiro, no âmbito do curso
 de Análise de Dados com Python (SENAI/SC – Programa SCTEC).
