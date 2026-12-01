@@ -529,6 +529,39 @@ vinham os dados e esqueci que quem lê não sabe.
 
 ---
 
+## Passo 14 — Pente fino antes da entrega
+
+*Registrado em 01/12/2026, às 15:20*
+
+**O que eu fiz:** parei antes do envio final e refiz a conferência do zero, como se eu
+fosse outra pessoa avaliando.
+
+**Como conferi:** abri o banco já carregado e **refiz as sete consultas** sem olhar o
+notebook. Depois comparei três coisas: o resultado do banco, a saída salva no notebook e
+a imagem publicada. Os três bateram nas sete perguntas.
+
+**Duas coisas que pareciam erro e não eram:**
+
+1. **`Inválido` no meio de transporte.** Parece falha de tratamento. Contei na camada Raw:
+   são **26.659 linhas com esse texto na origem**, antes de qualquer conversão. O órgão
+   digitou assim. Testei o ranking sem essa categoria — a resposta não muda (Veículo
+   Oficial continua em primeiro).
+
+2. **Viagem de 384 dias com custo R$ 0,00.** Parece conversão quebrada. Fui aos quatro
+   componentes: `diárias`, `passagens`, `devolução` e `outros gastos` — **todos zerados no
+   arquivo original**. O zero é verdade, não falha. E o mais interessante: excluindo as
+   viagens que terminam em 2026, a mais longa do semestre (180 dias) **também** tem custo
+   zero. Ou seja, são dois problemas diferentes da base, e filtrar um não resolve o outro.
+
+**O que aprendi:** refazer a consulta sem olhar o notebook é o que separa "eu conferi" de
+"eu olhei rápido e achei que estava certo". Quem executou o pipeline já sabe o que esperar
+— e por isso não vê o erro.
+
+**Onde ficou:** o registro completo, com as vantagens de fazer essa checagem antes de
+entregar, está em [PENTEFINO.md](./PENTEFINO.md).
+
+---
+
 ## O que ainda falta
 
 1. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar:

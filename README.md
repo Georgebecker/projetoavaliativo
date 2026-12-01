@@ -72,6 +72,7 @@ projetoavaliativo/
 ├── _MySQL/ _PostgreSQL/       # material do curso, como veio
 ├── LICENSE.txt                # todos os direitos reservados: proíbe cópia
 ├── NOTES.md                   # diário de decisões e aprendizados
+├── PENTEFINO.md               # verificação final e o que ela encontrou
 ├── requirements.txt
 └── README.md
 ```
@@ -221,6 +222,9 @@ Onde cada item da rubrica está atendido neste repositório:
 | **Gráficos com dataviz aplicado** | Sete visualizações em `docs/img/`, cada uma com título, eixos nomeados, unidade, valor escrito na marca e R$ na convenção brasileira. Forma escolhida pela pergunta: cartões, barras verticais, rosca com legenda. |
 | **Modelagem e camada Silver** | 4 tabelas tipadas, PK, FK, as 8 constraints adicionais, `sequencia_trecho NOT NULL` (justificado) e 6 índices para as colunas usadas nos JOINs. |
 
+A conferência final, com o que foi verificado e o que ela encontrou, está em
+[PENTEFINO.md](./PENTEFINO.md).
+
 ## Transparência e limitações
 
 - **A Fase 3 depende do banco já carregado**: o notebook assume que o `2_transformar.py`
@@ -250,6 +254,8 @@ trecho desta longa caminhada (SENAI/SC – Programa SCTEC).
 **Nota de Agradecimento:** Os dados utilizados neste Projeto de análise foram gentilmente
 cedidos para fins educacionais pela mentora Amanda Carvalheira Ribeiro, no âmbito do curso
 de Análise de Dados com Python (SENAI/SC – Programa SCTEC).
+
+- LinkedIn: [amandacarvalheiraribeiro](https://www.linkedin.com/in/amandacarvalheiraribeiro/)
 
 ## Licença
 
