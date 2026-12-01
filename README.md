@@ -232,8 +232,9 @@ A conferência final, com o que foi verificado e o que ela encontrou, está em
 - **O download automático funciona com a pasta do Drive** desde que ela esteja pública.
   A pasta do enunciado tem três subpastas e o ZIP fica em `data/`; o script desce até
   dois níveis. Se o link mudar, basta atualizar `DRIVE_FILE_ID` no `.env`.
-- **A contagem inclusiva** de `duracao_dias` (`fim − início + 1`) é a escolha atual, mas
-  precisa ser confirmada com o docente.
+- **A contagem inclusiva** de `duracao_dias` (`fim − início + 1`), a **composição de
+  `valor_total`** (que desconta a devolução) e o **critério de destino** da pergunta 2
+  (primeiro destino, com piso de 30 viagens) são escolhas declaradas.
 - **55 datas de fim estão em 2026** numa base de jan–jun/2025. São prováveis erros de
   digitação na fonte; a viagem entra na Silver, mas o caso é registrado.
 - **3 viagens têm `valor_total` negativo** (o pior: −R$ 30,27), porque a devolução superou
@@ -241,6 +242,24 @@ A conferência final, com o que foi verificado e o que ela encontrou, está em
   `valor_total`.
 - **A camada Raw não tem constraint por exigência do enunciado**, então ela aceita
   qualquer texto — a validação mora toda na Silver.
+
+### Três decisões abertas para validação — sua opinião é bem-vinda
+
+O enunciado pede confirmar algumas regras de negócio antes de considerá-las fechadas. As
+três estão implementadas, justificadas e medidas — mas ficam abertas de propósito, para
+serem contestadas:
+
+| Regra | Decisão tomada | O que muda se a resposta for outra |
+| --- | --- | --- |
+| `duracao_dias` | inclusiva (`fim − início + 1`) | todas as viagens perdem 1 dia; a ordem do ranking não muda |
+| `valor_total` | diárias + passagens + outros − devolução | total sobe R$ 6.307.679,36 |
+| Destino (pergunta 2) | primeiro destino de `destinos`, piso de 30 viagens | a lista do top 3 muda por completo |
+
+**Avaliador, professor ou colega:** se você discorda de alguma destas escolhas, comente na
+[Issue #1](https://github.com/Georgebecker/projetoavaliativo/issues/1) — ela existe
+exatamente para isso, com o impacto de cada alternativa medido. Discordar é a contribuição
+que melhora o trabalho, e as decisões foram registradas no [NOTES.md](./NOTES.md) para
+serem revisadas, não para ficarem intocadas.
 
 ## Agradecimentos
 

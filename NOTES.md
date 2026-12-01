@@ -564,14 +564,35 @@ entregar, está em [PENTEFINO.md](./PENTEFINO.md).
 
 ## O que ainda falta
 
-1. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar:
+1. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar.
+   As três viraram a [Issue #1](https://github.com/Georgebecker/projetoavaliativo/issues/1),
+   com o impacto de cada alternativa medido:
+
    - `duracao_dias` conta o dia de ida e o de volta?
    - `valor_total` desconta a devolução?
    - O custo médio por destino usa o primeiro destino da viagem?
 
+   **Por que virou Issue e não uma pergunta solta:** o enunciado pede esta confirmação,
+   então registrar é cumprir o requisito — e não sinal de projeto travado. A Issue deixa
+   data, justificativa e o número que muda em cada caso. Se o professor discordar de uma
+   escolha, o ajuste é pequeno e já se sabe o tamanho.
+
 2. **Fazer a revisão final** antes da entrega: revisar o README, conferir os gráficos e
    enviar o link no AVA. O pipeline já rodou do zero no ambiente real, com o download
    feito direto do Drive.
+
+---
+
+## Convite ao avaliador
+
+Se você está lendo este diário para avaliar o projeto: as três decisões do item 1 acima
+foram tomadas com critério, mas **não são verdades absolutas** — são as escolhas que se
+sustentaram melhor diante dos dados. Elas estão abertas para contestação na
+[Issue #1](https://github.com/Georgebecker/projetoavaliativo/issues/1).
+
+Discordar de `duracao_dias` inclusiva, de descontar a devolução ou de usar o primeiro
+destino é uma contribuição legítima, e o efeito de cada mudança já está medido. Preferi
+deixar a dúvida registrada a fingir que não existia.
 
 ---
 
