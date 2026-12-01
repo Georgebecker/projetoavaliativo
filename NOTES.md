@@ -13,12 +13,12 @@ aqui não me ajudar a entender o que aconteceu, ela não devia estar aqui.
 Cada fase só é marcada como concluída depois de rodar de verdade. A tag do Git guarda o
 commit exato em que ela fechou.
 
-| Fase | Entrega | Status | Tag | Data |
+| Fase | Entrega | Status | Tag | Data e hora |
 | --- | --- | --- | --- | --- |
-| 0 | `sql/0_criar_banco.sql` — database e 8 tabelas | ✅ concluída | `fase-0-concluida` | 30/11/2026 |
-| 1 | `src/1_extrair.py` — download e camada Raw | ✅ concluída | `fase-1-concluida` | 30/11/2026 |
-| 2 | `src/2_transformar.py` — camada Silver | ✅ concluída | `fase-2-concluida` | 30/11/2026 |
-| 3 | `notebooks/3_analise.ipynb` — perguntas e Gold | ✅ concluída | `fase-3-concluida` | 01/12/2026 |
+| 0 | `sql/0_criar_banco.sql` — database e 8 tabelas | ✅ concluída | `fase-0-concluida` | 30/11/2026, 21:42 |
+| 1 | `src/1_extrair.py` — download e camada Raw | ✅ concluída | `fase-1-concluida` | 30/11/2026, 22:05 |
+| 2 | `src/2_transformar.py` — camada Silver | ✅ concluída | `fase-2-concluida` | 30/11/2026, 22:05 |
+| 3 | `notebooks/3_analise.ipynb` — perguntas e Gold | ✅ concluída | `fase-3-concluida` | 01/12/2026, 10:49 |
 
 **Como conferir essas tags:**
 
@@ -31,6 +31,8 @@ git show v1.0-mvp-completo     # a versao de entrega, com tudo validado
 ---
 
 ## Passo 1 — Criei o repositório e escondi o que não podia aparecer
+
+*Registrado em 30/11/2026, às 21:17 · commit `d62d4e2`*
 
 **O que eu fiz:** criei o repositório Git e arrumei o `.gitignore`.
 
@@ -50,6 +52,8 @@ de configuração vai junto, os valores não.
 ---
 
 ## Passo 2 — Olhei os dados de verdade antes de escrever código
+
+*Registrado em 30/11/2026, às 21:23 · commit `c966f02`*
 
 **O que eu fiz:** abri os quatro CSVs e contei as linhas. Só isso. Não escrevi nenhuma
 linha de pipeline.
@@ -98,6 +102,8 @@ código bonito que não funciona.
 
 ## Passo 3 — Escolhi o banco e criei as tabelas
 
+*Registrado em 30/11/2026, das 21:38 às 21:42 · commits `0a51388`, `130fdee` e `c3a7ee8`*
+
 **O que eu fiz:** escolhi o **PostgreSQL** e escrevi o `sql/0_criar_banco.sql` com as oito
 tabelas.
 
@@ -138,6 +144,8 @@ dos CSVs.
 ---
 
 ## Passo 4 — Baixei (ou tentei baixar) e carreguei a camada Raw
+
+*Registrado em 30/11/2026, das 21:52 às 22:05 · commits `8ff1917` e `04df010`*
 
 **O que eu fiz:** escrevi o `1_extrair.py`, que baixa o ZIP do Google Drive, extrai os CSVs
 e carrega nas quatro tabelas Raw, lendo em blocos de 50 mil linhas.
@@ -185,6 +193,8 @@ perdi linha no caminho.
 
 ## Passo 5 — Transformei texto em número e data (Raw → Silver)
 
+*Registrado em 30/11/2026, das 22:04 às 22:05 · commits `1f9b64c` e `ee2774e`*
+
 **O que eu fiz:** escrevi o `2_transformar.py`.
 
 **O problema:** na Raw, tudo é texto. `"1272,97"` é uma palavra, não um número.
@@ -221,6 +231,8 @@ contagem. Foi o que eu fiz — e aí sim ficou provado.
 ---
 
 ## Passo 6 — Respondi as perguntas e montei a camada Gold
+
+*Registrado em 30/11/2026, das 23:02 às 23:05 · commits `9c00a0e`, `9c1cda4` e `53cd72b`*
 
 **O que eu fiz:** escrevi o `3_analise.ipynb`, com as sete perguntas, os gráficos e a Gold.
 
@@ -276,6 +288,8 @@ nada.
 
 ## Passo 7 — Publiquei no GitHub
 
+*Registrado em 30/11/2026, das 22:06 às 22:10 · commits `82e0e08` e `e0c5bee`*
+
 **O que eu fiz:** criei o repositório público `Georgebecker/projetoavaliativo` e enviei a
 `main` mais uma branch por fase.
 
@@ -297,6 +311,8 @@ dia eu quebrar alguma coisa, sei exatamente onde procurar.
 ---
 
 ## Passo 8 — Rodei tudo no banco de verdade
+
+*Registrado em 01/12/2026, às 10:49 · commits `5cce91a` e `293380c`*
 
 **O que eu fiz:** em vez de confiar só no banco temporário que eu criei para testar,
 rodei o pipeline inteiro no meu PostgreSQL de verdade (porta 5432, database
@@ -339,6 +355,8 @@ console do Windows que não sabia exibir o acento. Conferi pelos bytes, não pel
 ---
 
 ## Passo 9 — O download do Drive finalmente funcionou
+
+*Registrado em 30/11/2026 às 23:18 e em 01/12/2026 às 11:17 · commits `fa117e8`, `0c071f1` e `0903bd8`*
 
 **O que eu fiz:** insisti no link do Drive até entender o que estava errado.
 
@@ -385,6 +403,8 @@ O download automático, que era o único item em aberto da Fase 1, agora está f
 
 ## Passo 10 — Fui atrás de nota 1,5 em cada critério
 
+*Registrado em 01/12/2026, das 10:59 às 11:33 · commits `5c33de4`, `0fd41a1`, `333407b`, `930b0cb` e `6a28a80`*
+
 **O que eu fiz:** peguei a lista da rubrica e tratei cada item como uma pergunta:
 "onde está a prova disso?".
 
@@ -412,6 +432,8 @@ continuavam retornando os mesmos números de antes.
 
 ## Passo 11 — Escolhi uma licença que proíbe a cópia
 
+*Registrado em 01/12/2026, às 11:42 · commit `b11fddd`*
+
 **O que eu fiz:** criei o arquivo `LICENSE` com uma licença própria de uso restrito.
 
 **Por que não usei MIT, Apache ou GPL:** as três são licenças de código aberto, e código
@@ -433,6 +455,37 @@ avaliativo, deixa claro para quem chega que copiar aqui é plágio.
 **Um detalhe honesto:** eu não sou advogado, e a licença é um aviso de intenção, não uma
 garantia jurídica. O que ela faz de concreto é tirar qualquer desculpa de "achei que
 podia usar".
+
+---
+
+## Passo 12 — Arrumei os gráficos e escrevi os agradecimentos
+
+*Registrado em 01/12/2026, das 11:43 às 11:59 · commits `e6fdb09`, `7a33366` e `22bd141`*
+
+**O que eu fiz:** olhei as sete imagens prontas, uma por uma, e terminei o README.
+
+**O que eu achei olhando os gráficos** — três defeitos que só aparecem depois de
+renderizar, nunca no código:
+
+1. **O eixo dos valores estava errado no gráfico vertical.** Eu aplicava o formatador de
+   moeda no eixo x sempre, mas em barra vertical o eixo dos valores é o y. Resultado: os
+   quatro ticks da pergunta 4 apareciam como `0 mil`.
+2. **O destaque caía na barra errada.** A cor de destaque ia para a última barra. Como os
+   dados vêm em ordem decrescente, a última é a menor — eu estava destacando justamente o
+   que menos importa. Agora procura o maior valor de verdade.
+3. **A escala repetia rótulo.** Dividir 2.078 por mil gerava `0 mil`, `1 mil`, `1 mil`,
+   `2 mil`, `2 mil`. O divisor "mil" passou a entrar só acima de 10.000.
+
+Aproveitei para cortar nomes longos de órgão com reticências: um nome de 100 caracteres
+espremia a área do gráfico.
+
+**Sobre os agradecimentos:** o README ganhou as duas notas — a mentora Amanda Carvalheira
+Ribeiro pela cessão dos dados e o professor Clebson Souza pelos conhecimentos do curso,
+com os links de LinkedIn e GitHub. Confirmei que o perfil do GitHub responde antes de
+publicar o link.
+
+**O que eu aprendi:** gráfico não se aprova lendo o código. Tem que olhar a imagem. Os
+três defeitos estavam invisíveis no fonte e óbvios no PNG.
 
 ---
 
@@ -477,6 +530,53 @@ Ela é **redundante**: se o `.env` estiver vazio, `config.DRIVE_FILE_ID` já che
 um `if not id_configurado` resolve. É um resquício que pode sair — fica anotado como
 melhoria, porque mexer no código agora exigiria rodar o pipeline todo de novo e não muda
 resultado nenhum.
+
+---
+
+## Linha do tempo dos commits
+
+Todos os commits, na ordem em que aconteceram. A hora é do **commit local** — o envio ao
+GitHub vem alguns segundos depois, então as duas podem divergir por um ou dois minutos.
+
+Gerado com `git log --pretty=format:"%ad|%h|%s" --date=format:"%d/%m %H:%M" --reverse`.
+São 34 commits.
+
+| Quando | Commit | O que foi |
+| --- | --- | --- |
+| 30/11 21:17 | `d62d4e2` | chore: iniciar repositorio e proteger segredos e dados brutos |
+| 30/11 21:23 | `c966f02` | docs: registrar diagnostico dos CSVs e do ambiente |
+| 30/11 21:38 | `0a51388` | feat: criar banco e as oito tabelas em PostgreSQL |
+| 30/11 21:41 | `130fdee` | feat: configurar projeto, conexao com o banco e dependencias |
+| 30/11 21:42 | `c3a7ee8` | merge: concluir fase 0 (banco e configuracao) |
+| 30/11 21:46 | `43d8f4b` | chore: manter as pastas de banco fornecidas no material |
+| 30/11 21:52 | `8ff1917` | feat: baixar o ZIP e carregar a camada Raw em blocos |
+| 30/11 22:04 | `1f9b64c` | feat: transformar a camada Raw em Silver |
+| 30/11 22:05 | `8b87586` | docs: reescrever o README com o escopo real do pipeline |
+| 30/11 22:05 | `04df010` | merge: concluir fase 1 (extracao e camada Raw) |
+| 30/11 22:05 | `ee2774e` | merge: concluir fase 2 (transformacao e camada Silver) |
+| 30/11 22:06 | `82e0e08` | docs: remover a secao de convite a interacao do README |
+| 30/11 22:10 | `e0c5bee` | docs: registrar o primeiro envio para o GitHub |
+| 30/11 23:02 | `9c00a0e` | feat: responder as sete perguntas e criar a camada Gold |
+| 30/11 23:04 | `9c1cda4` | docs: documentar resultados e decisoes da fase 3 |
+| 30/11 23:05 | `53cd72b` | merge: concluir fase 3 (analise e camada Gold) |
+| 30/11 23:07 | `5ea6751` | docs: ajustar titulos da secao de resultados |
+| 30/11 23:18 | `fa117e8` | fix: tratar link de pasta e ID invalido no download do Drive |
+| 30/11 23:18 | `0c071f1` | merge: download do Drive resiliente a link de pasta |
+| 30/11 23:30 | `8ad8165` | docs: reescrever o NOTES como diario de aprendizado |
+| 01/12 10:49 | `5cce91a` | test: rodar o pipeline completo no PostgreSQL local |
+| 01/12 10:49 | `293380c` | merge: validacao ponta a ponta no banco real |
+| 01/12 10:49 | `e734bab` | docs: corrigir a limitacao do download no README |
+| 01/12 10:52 | `e385a05` | docs: registrar o status e a tag de cada fase concluida |
+| 01/12 10:59 | `5c33de4` | feat: reforcar a modelagem Silver e medir a qualidade da carga |
+| 01/12 11:17 | `0903bd8` | fix: achar o ZIP dentro das subpastas do Drive e baixar de fato |
+| 01/12 11:28 | `0fd41a1` | docs: atualizar README, TELAS e NOTES para a versao final |
+| 01/12 11:30 | `333407b` | fix: restaurar o marcador de ID nao configurado |
+| 01/12 11:31 | `930b0cb` | merge: fechar os criterios de avaliacao (modelagem, Gold e dataviz) |
+| 01/12 11:33 | `6a28a80` | docs: citar a tag da versao de entrega no NOTES |
+| 01/12 11:42 | `b11fddd` | docs: definir licenca de uso restrito e explicar qual link usar |
+| 01/12 11:43 | `e6fdb09` | docs: agradecer a cessao dos dados para fins educacionais |
+| 01/12 11:58 | `7a33366` | fix: corrigir eixo, destaque e escala dos graficos |
+| 01/12 11:59 | `22bd141` | docs: agradecer ao professor Clebson Souza |
 
 ---
 
