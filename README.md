@@ -91,7 +91,8 @@ psql -U postgres -f sql/0_criar_banco.sql
 
 # 3. credenciais (o .env fica fora do Git)
 Copy-Item .env.example .env
-#    preencha POSTGRES_PASSWORD e DRIVE_FILE_ID
+#    preencha só POSTGRES_PASSWORD; o DRIVE_FILE_ID já vem preenchido
+#    (é a pasta pública do enunciado, não é segredo)
 
 # 4. pipeline, na ordem
 cd src
