@@ -100,34 +100,34 @@ O pipeline rodou de ponta a ponta sobre os dados reais: **341.860 viagens**,
 **606.916 pagamentos**, **167.260 passagens** e **763.349 trechos**, com **zero linhas
 recusadas** na transformação. O custo somado das viagens é **R$ 1.188.144.731,13**.
 
-### Os cinco órgãos com maior custo total
+**Pergunta 1 — cinco órgãos com maior custo total.**
 
 ![Barras horizontais com os cinco ministérios de maior custo total de viagens](docs/img/01-custo-por-orgao.png)
 
 *O Ministério da Justiça e Segurança Pública lidera com R$ 486,9 milhões em 75.742
 viagens — quase três vezes o segundo colocado.*
 
-### Os três destinos com maior custo médio por viagem
+**Pergunta 2 — três destinos com maior custo médio por viagem.**
 
 ![Barras horizontais com Jacareacanga/PA, Tucumã/PA e Bonn/Alemanha](docs/img/02-custo-medio-destino.png)
 
 *Jacareacanga e Tucumã ficam no Pará, em áreas de difícil acesso na Amazônia; Bonn é o
 caso internacional. O ranking exige no mínimo 30 viagens por destino.*
 
-### Tipo de pagamento com maior valor médio
+**Pergunta 4 — tipo de pagamento com maior valor médio.**
 
 ![Barras horizontais com o valor médio de cada tipo de pagamento](docs/img/04-valor-medio-tipo-pagamento.png)
 
 *DIÁRIAS tem a maior média (R$ 2.078,28) e também 70% de tudo que foi pago.*
 
-### Meio de transporte mais usado nos trechos
+**Pergunta 5 — meio de transporte mais usado nos trechos.**
 
 ![Barras horizontais com a contagem de trechos por meio de transporte](docs/img/05-trechos-meio-transporte.png)
 
 *Veículo Oficial domina com 386.424 trechos: deslocamento curto não gera passagem, gera
 trecho com carro do órgão.*
 
-### Órgão que pagou o maior valor total
+**Pergunta 7 — órgão que pagou o maior valor total.**
 
 ![Barras horizontais com os dez órgãos pagadores de maior valor total](docs/img/07-total-orgao-pagador.png)
 
@@ -137,7 +137,6 @@ atos diferentes.*
 
 As perguntas 3 (viagem mais longa) e 6 (UF de destino) têm seus gráficos em
 [docs/TELAS.md](./docs/TELAS.md), com a explicação de cada um.
-
 ## Transparência e limitações
 
 - **A Fase 3 depende do banco já carregado**: o notebook assume que o `2_transformar.py`
