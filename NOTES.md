@@ -78,10 +78,19 @@ Fatos que mudam decisões de implementação:
    pagadores no pagamento. São campos diferentes — a pergunta 1 e a pergunta 7 não são
    a mesma coisa.
 
-### Pendências que dependem de decisão do dono
+### Decisões tomadas (o enunciado mandava confirmar; o dono não estava disponível)
 
-- Banco: MySQL ou PostgreSQL (os dois estão rodando na máquina).
-- `DRIVE_FILE_ID` do ZIP no Google Drive.
-- Regra de `duracao_dias`: diferença entre datas ou contagem inclusiva.
-- Composição de `valor_total`: soma dos quatro componentes ou desconto da devolução.
-- Definição de "destino" para o custo médio: campo `Destinos` da viagem ou destino do trecho.
+| Decisão | Escolha | Motivo |
+| --- | --- | --- |
+| Banco | PostgreSQL | driver `psycopg2` já instalado e `TRUNCATE` é transacional |
+| `duracao_dias` | inclusiva: `data_fim - data_inicio + 1` | conta o dia de ida e o de volta, como se conta diária de viagem |
+| `valor_total` | diárias + passagens + outros gastos − devolução | devolução é dinheiro que voltou; somar inflaria o custo |
+| Destino da pergunta 2 | primeiro destino do campo `Destinos` da viagem | mantém o grão "uma linha por viagem", sem fan-out |
+| Deduplicação | `silver_viagem` por `id_viagem`; `silver_trecho` por `(id_viagem, sequencia_trecho)`; pagamento e passagem **sem** deduplicação artificial | essas duas tabelas não têm chave natural; remover por semelhança apagaria registro legítimo |
+
+### Pendências que continuam abertas
+
+- `DRIVE_FILE_ID` do ZIP no Google Drive (sem ele, `1_extrair.py` só roda se os
+  CSVs já estiverem extraídos em `data/viagens_2025_6meses/`).
+- Senha do PostgreSQL local (o `psql` responde `no password supplied`): a criação
+  do banco no servidor do dono fica pendente até a credencial ir para o `.env`.
