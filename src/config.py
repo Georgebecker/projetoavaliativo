@@ -82,20 +82,26 @@ ANO = "2025"
 # o link fica .../file/d/ESTE_TRECHO_E_O_ID/view -> copie o ID e cole abaixo
 # ou coloque DRIVE_FILE_ID=... no .env.
 DRIVE_FILE_ID = os.environ.get(
-    "DRIVE_FILE_ID", "COLE_AQUI_O_ID_DO_ARQUIVO_NO_DRIVE"
+    "DRIVE_FILE_ID", "https://drive.google.com/file/d/1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc/view?usp=drive_link"
 ).strip()
 
 # Endereco usado para baixar arquivos grandes do Drive. O "confirm=t" pula a
 # tela de aviso de virus que o Google mostra para arquivos com mais de 100 MB.
+# O "authuser=0" foi necessario na pratica: sem ele, o mesmo ID respondia 404
+# mesmo com a pasta publica; com ele, o download devolve o ZIP.
 URL_DOWNLOAD_DRIVE = (
     "https://drive.usercontent.google.com/download"
-    "?id={id}&export=download&confirm=t"
+    "?id={id}&export=download&confirm=t&authuser=0"
 )
 
-# Se o dono colar o ID da PASTA (o link do enunciado e de uma pasta), tentamos
-# descobrir o .zip dentro dela por esta pagina, que e HTML simples e nao exige
+# Se o dono colar o ID da PASTA (o link do enunciado e de uma pasta), o script
+# procura o .zip dentro dela por esta pagina, que e HTML simples e nao exige
 # login quando a pasta esta compartilhada como "qualquer pessoa com o link".
 URL_LISTAR_PASTA_DRIVE = "https://drive.google.com/embeddedfolderview?id={id}#list"
+
+# Nome do arquivo esperado dentro da pasta. Se ficar vazio, o script aceita o
+# primeiro .zip que encontrar.
+DRIVE_FILE_NAME = os.environ.get("DRIVE_FILE_NAME", "").strip()
 
 # Tamanho do bloco de leitura/insercao. Ler 200 MB de CSV de uma vez estouraria
 # a memoria; por isso lemos em "pedacos" de 50 mil linhas.
