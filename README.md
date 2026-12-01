@@ -76,6 +76,37 @@ projetoavaliativo/
 └── README.md
 ```
 
+## Branches e fases
+
+O projeto foi construído **uma branch por fase**, e cada branch foi fechada com
+`git merge --no-ff` na `main` — o merge cria um commit próprio, então o histórico mostra
+o ponto exato em que a fase entrou.
+
+| Branch | O que entregou | Commits | Merge na `main` |
+| --- | --- | --- | --- |
+| `fase-0-banco` | database, as 8 tabelas, `config.py`, `banco.py` e `requirements.txt` | 2 | `c3a7ee8` · 30/11 21:42 |
+| `fase-1-extracao` | download do Drive, leitura em blocos e carga Raw | 1 | `04df010` · 30/11 22:05 |
+| `fase-1-download-robusto` | link de pasta, busca em subpastas e `authuser=0` | 1 | `0c071f1` · 30/11 23:18 |
+| `fase-2-silver` | transformação Raw → Silver e README | 2 | `ee2774e` · 30/11 22:05 |
+| `fase-3-gold` | as sete perguntas, os gráficos e a camada Gold | 2 | `53cd72b` · 30/11 23:05 |
+| `fase-3-validacao-real` | pipeline rodado no PostgreSQL local | 1 | `293380c` · 01/12 10:49 |
+| `criterios-modelagem` | modelagem reforçada, relatório de qualidade, dataviz e docs | 4 | `930b0cb` · 01/12 11:31 |
+
+Todas as branches continuam publicadas no GitHub (sem apagar), então é possível abrir cada
+uma e ver a fase isolada: <https://github.com/Georgebecker/projetoavaliativo/branches>
+
+Cada fase também tem uma **tag anotada** apontando para o commit em que fechou:
+`fase-0-concluida`, `fase-1-concluida`, `fase-2-concluida`, `fase-3-concluida` e
+`v1.0-mvp-completo`.
+
+**Como conferir:**
+
+```powershell
+git log --graph --oneline --all     # a árvore completa, com os merges
+git branch -r                       # as branches publicadas
+git tag -n1                         # as tags e a mensagem de cada uma
+```
+
 ## Como rodar
 
 Requisitos medidos na máquina onde o pipeline rodou: **Python 3.14**, **PostgreSQL 18**.
@@ -158,7 +189,7 @@ Onde cada item da rubrica está atendido neste repositório:
 
 | Critério | Onde está a evidência |
 | --- | --- |
-| **Versionamento com branches e commits** | `main` com merge `--no-ff` de uma branch por fase, 30+ commits descritivos e 4 tags (`fase-0-concluida` … `fase-3-concluida`). `git log --graph` mostra a construção em pedaços. |
+| **Versionamento com branches e commits** | Uma branch por fase, todas fechadas com merge `--no-ff` (a tabela em [Branches e fases](#branches-e-fases) mostra o que cada uma entregou), 35 commits descritivos e 5 tags. `git log --graph` mostra a construção em pedaços. |
 | **Organização dos arquivos** | `sql/`, `src/`, `notebooks/`, `docs/img/`, `requirements.txt`, `.env.example`, `.gitignore`, `NOTES.md`. Nada de arquivo solto na raiz. |
 | **Extração e camada Raw** | `src/1_extrair.py`: download do Drive (pasta ou arquivo), ZIP validado, proteção contra *zip slip*, leitura em blocos de 50 mil linhas, `TRUNCATE` antes da carga e erro com saída 1. |
 | **Tipagem e limpeza** | `src/2_transformar.py`: moeda brasileira com `Decimal`, datas com `strptime`, vazio → `NULL` (nunca zero), rejeições em `data/descartados/rejeicoes.csv` e relatório de qualidade no fim da carga. |
