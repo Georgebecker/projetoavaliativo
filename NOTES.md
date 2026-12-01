@@ -160,3 +160,30 @@ inteiro (8 tabelas, 22 constraints conferidas no catálogo `pg_constraint`), dep
 **Capturas de tela:** a validação rodou sem interface gráfica (headless), então não há
 print da tela do notebook. No lugar disso, o próprio notebook exporta os sete gráficos
 reais para `docs/img/` — são saídas do código, não reconstruções.
+
+---
+
+## 30/11/2026 — Passo 5: o link do Drive não abre
+
+**O que aconteceu:** o `DRIVE_FILE_ID` do `.env` tem 33 caracteres, o que corresponde ao
+**ID da pasta** (`1J_0kDNI_2p3wHtmgbiwTpGD744beMvd`), e não ao ID de um arquivo. Testei
+três endereços e todos responderam **404**: o arquivo, a listagem da pasta em
+`embeddedfolderview` e a própria pasta em `/drive/folders/`. Ou seja, a pasta **não está
+pública** (ou não existe mais com esse ID).
+
+**O que aprendi:** um ID válido em formato não é um ID válido em acesso. O formato de um
+ID do Drive é sempre 33 caracteres — pasta e arquivo são indistinguíveis sem consultar.
+
+**O que mudou no código:** o `1_extrair.py` agora
+
+1. aceita o **link inteiro** colado no `.env` e extrai o ID sozinho;
+2. se o ID não devolver um ZIP, tenta **procurar o `.zip` dentro daquela pasta**;
+3. se nada funcionar, para com uma mensagem que diz o que conferir, em vez de um
+   "não é um ZIP válido" sem saída.
+
+**Caminho testado:** o erro real (404) produz a mensagem didática e sai com código 1; e,
+com os CSVs já na pasta, o script pula o download e segue para o banco.
+
+**O que falta do dono:** compartilhar a pasta (ou o ZIP) como "qualquer pessoa com o
+link". Sem isso, o download automático não tem como funcionar — e o resto do pipeline
+continua rodando com os CSVs locais.

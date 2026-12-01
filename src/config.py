@@ -92,6 +92,11 @@ URL_DOWNLOAD_DRIVE = (
     "?id={id}&export=download&confirm=t"
 )
 
+# Se o dono colar o ID da PASTA (o link do enunciado e de uma pasta), tentamos
+# descobrir o .zip dentro dela por esta pagina, que e HTML simples e nao exige
+# login quando a pasta esta compartilhada como "qualquer pessoa com o link".
+URL_LISTAR_PASTA_DRIVE = "https://drive.google.com/embeddedfolderview?id={id}#list"
+
 # Tamanho do bloco de leitura/insercao. Ler 200 MB de CSV de uma vez estouraria
 # a memoria; por isso lemos em "pedacos" de 50 mil linhas.
 TAMANHO_BLOCO = int(os.environ.get("TAMANHO_BLOCO", "50000"))
