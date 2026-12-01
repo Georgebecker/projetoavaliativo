@@ -183,6 +183,12 @@ Onde cada item da rubrica está atendido neste repositório:
 - **A camada Raw não tem constraint por exigência do enunciado**, então ela aceita
   qualquer texto — a validação mora toda na Silver.
 
+## Agradecimentos
+
+**Nota de Agradecimento:** Os dados utilizados neste Projeto de análise foram gentilmente
+cedidos para fins educacionais pela mentora Amanda Carvalheira Ribeiro, no âmbito do curso
+de Análise de Dados com Python (SENAI/SC – Programa SCTEC).
+
 ## Licença
 
 **Todos os direitos reservados.** Este é um projeto avaliativo: o código e a análise são
