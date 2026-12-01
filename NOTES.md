@@ -8,6 +8,31 @@ aqui não me ajudar a entender o que aconteceu, ela não devia estar aqui.
 
 ---
 
+## Status das fases
+
+Cada fase só é marcada como concluída depois de rodar de verdade. A tag do Git guarda o
+commit exato em que ela fechou.
+
+| Fase | Entrega | Status | Tag | Data |
+| --- | --- | --- | --- | --- |
+| 0 | `sql/0_criar_banco.sql` — database e 8 tabelas | ✅ concluída | `fase-0-concluida` | 30/11/2026 |
+| 1 | `src/1_extrair.py` — download e camada Raw | ✅ concluída¹ | `fase-1-concluida` | 30/11/2026 |
+| 2 | `src/2_transformar.py` — camada Silver | ✅ concluída | `fase-2-concluida` | 30/11/2026 |
+| 3 | `notebooks/3_analise.ipynb` — perguntas e Gold | ✅ concluída | `fase-3-concluida` | 01/12/2026 |
+
+¹ A única parte da Fase 1 que **não** pôde ser testada de ponta a ponta é o download
+real: a pasta do Drive responde 404 (não está pública). Todo o resto — validação do ZIP,
+extração segura, leitura em blocos, `TRUNCATE` e carga — rodou e foi conferido.
+
+**Como conferir essas tags:**
+
+```powershell
+git tag -n1                    # lista as quatro tags e a mensagem de cada uma
+git show fase-3-concluida      # mostra o commit exato em que a fase fechou
+```
+
+---
+
 ## Passo 1 — Criei o repositório e escondi o que não podia aparecer
 
 **O que eu fiz:** criei o repositório Git e arrumei o `.gitignore`.
