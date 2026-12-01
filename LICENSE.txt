@@ -1,0 +1,67 @@
+Copyright © 2026 George Becker (Georgebecker) — Nov/2026
+
+TODOS OS DIREITOS RESERVADOS (All Rights Reserved)
+
+Este software e seu código-fonte não podem ser copiados, modificados,
+distribuídos ou utilizados para fins comerciais sem a permissão
+expressa e por escrito do autor.
+
+Este código é para fins de Aprendizagem (Projeto Avaliativo) — Módulo 1,
+Semana 13, do curso Análise de Dados com Python [T7] (SENAI/SC – Programa
+SCTEC).
+
+--------------------------------------------------------------------------------
+POR QUE ESTA LICENÇA EXISTE
+--------------------------------------------------------------------------------
+
+O enunciado do projeto avaliativo é explícito:
+
+    "O enunciado informa que plágio de soluções da internet ou de colegas
+     pode resultar em nota zero."
+
+Esta licença existe para proteger duas pessoas ao mesmo tempo:
+
+1. QUEM ESCREVEU. O trabalho é de autoria própria e foi construído em 34
+   commits verificáveis. Copiá-lo apaga essa autoria.
+
+2. QUEM COPIA. Quem entrega uma cópia não é avaliado pelo que aprendeu — é
+   avaliado por um trabalho que não é seu, e a nota zero atinge a pessoa
+   errada. Bloquear a cópia aqui protege o colega de cometer, sem perceber,
+   uma infração que hoje é fácil de detectar.
+
+--------------------------------------------------------------------------------
+O QUE É PERMITIDO
+--------------------------------------------------------------------------------
+
+- Ler e consultar o conteúdo pela interface do GitHub.
+- Citar trechos curtos com atribuição completa ao autor e link para este
+  repositório, para crítica, comentário ou estudo — o que a Lei 9.610/98
+  (art. 46, III) já garante.
+- Aprender com as decisões documentadas em NOTES.md e escrever a SUA
+  própria solução.
+
+--------------------------------------------------------------------------------
+O QUE NÃO É PERMITIDO
+--------------------------------------------------------------------------------
+
+- Copiar o código, no todo ou em parte.
+- Reproduzir, publicar ou compartilhar o conteúdo.
+- Modificar, adaptar ou criar obra derivada.
+- Submeter este conteúdo, ou parte dele, em trabalhos acadêmicos,
+  avaliações, portfólios ou produtos de terceiros.
+- Usar para fins comerciais.
+
+--------------------------------------------------------------------------------
+SOBRE OS DADOS
+--------------------------------------------------------------------------------
+
+As tabelas da camada Raw NÃO pertencem ao autor desta licença. Elas vêm dos
+dados abertos de Viagens a Serviço do Governo Federal (Portal da
+Transparência) e foram cedidos para fins educacionais pela mentora Amanda
+Carvalheira Ribeiro, no âmbito do curso. Esta licença cobre o código e a
+análise produzidos aqui — não os dados públicos.
+
+--------------------------------------------------------------------------------
+
+Copyright © 2026 George Becker (Georgebecker) — Nov/2026
+Todos os direitos reservados.

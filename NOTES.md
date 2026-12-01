@@ -434,7 +434,10 @@ continuavam retornando os mesmos números de antes.
 
 *Registrado em 01/12/2026, às 11:42 · commit `b11fddd`*
 
-**O que eu fiz:** criei o arquivo `LICENSE` com uma licença própria de uso restrito.
+**O que eu fiz:** criei o arquivo `LICENSE.txt` com uma licença própria de todos os
+direitos reservados, e escrevi no README **por que** ela existe: proteger minha autoria e
+proteger o colega de cometer plágio sem perceber — o enunciado avisa que isso resulta em
+nota zero.
 
 **Por que não usei MIT, Apache ou GPL:** as três são licenças de código aberto, e código
 aberto significa exatamente o contrário do que eu quero aqui — elas **permitem** copiar,

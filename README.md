@@ -6,8 +6,8 @@
 ![Status](https://img.shields.io/badge/status-MVP-brightgreen)
 
 > **Projeto avaliativo.** O código e a análise são de autoria própria e **não podem ser
-> copiados** — veja [LICENSE](./LICENSE). Copiar este repositório em outra avaliação é
-> plágio e viola a licença.
+> copiados** — veja [LICENSE.txt](./LICENSE.txt). Copiar este repositório em outra
+> avaliação é plágio e viola a licença.
 
 Projeto da Situação de Aprendizagem do **Módulo 1, Semana 13** do curso Análise de
 Dados com Python [T7]: um pipeline de ponta a ponta que transforma os dados públicos de
@@ -70,7 +70,7 @@ projetoavaliativo/
 │   └── TELAS.md               # legenda de cada visualização
 ├── data/                      # CSVs e recusas (fora do Git)
 ├── _MySQL/ _PostgreSQL/       # material do curso, como veio
-├── LICENSE                    # uso restrito: proíbe cópia
+├── LICENSE.txt                # todos os direitos reservados: proíbe cópia
 ├── NOTES.md                   # diário de decisões e aprendizados
 ├── requirements.txt
 └── README.md
@@ -199,12 +199,47 @@ de Análise de Dados com Python (SENAI/SC – Programa SCTEC).
 
 ## Licença
 
-**Todos os direitos reservados.** Este é um projeto avaliativo: o código e a análise são
-de autoria própria e não podem ser copiados, distribuídos nem reaproveitados em outra
-avaliação. Ler o repositório e citar trechos curtos com atribuição é permitido. Os dados
-da camada Raw pertencem ao Portal da Transparência, não a este projeto.
+**Todos os Direitos Reservados (All Rights Reserved).**
 
-O texto completo está em [LICENSE](./LICENSE).
+Copyright © 2026 George Becker (Georgebecker) — Nov/2026
+
+### Por que mudei a licença
+
+Mudei para **me proteger e proteger os colegas**, exatamente como o projeto avaliativo
+avisa: o enunciado é explícito ao dizer que *"plágio de soluções da internet ou de
+colegas pode resultar em nota zero"*.
+
+A lógica é simples e vale para os dois lados:
+
+- **Protege quem escreveu:** este trabalho é de autoria própria, construído em 34
+  commits verificáveis. Copiá-lo apaga a autoria de quem realmente fez.
+- **Protege quem copia:** quem entrega uma cópia não é avaliado pelo que aprendeu. A nota
+  zero atinge a pessoa errada — e hoje esse tipo de cópia é fácil de detectar.
+
+Por isso a licença não é permissiva. Licenças como MIT ou Apache **permitem** justamente
+a cópia que se quer evitar aqui.
+
+### O que é permitido
+
+- **Ler** o repositório pela interface do GitHub.
+- **Citar trechos curtos** com atribuição ao autor e link para este repositório, para
+  crítica e estudo (Lei 9.610/98, art. 46, III).
+- **Aprender** com as decisões documentadas em [NOTES.md](./NOTES.md) e escrever a sua
+  própria solução.
+
+### O que não é permitido
+
+Copiar, modificar, distribuir, publicar ou reaproveitar o código em outra avaliação,
+portfólio ou produto — no todo ou em parte — sem permissão expressa e por escrito do
+autor.
+
+### Sobre os dados
+
+As tabelas da camada Raw **não pertencem a este projeto**: vêm dos dados abertos de
+Viagens a Serviço do Governo Federal e foram cedidos para fins educacionais pela mentora
+Amanda Carvalheira Ribeiro. Esta licença cobre o código e a análise — não os dados.
+
+O texto completo está em [LICENSE.txt](./LICENSE.txt).
 
 ## Tags sugeridas
 
