@@ -2,8 +2,12 @@
 
 ![Python](https://img.shields.io/badge/python-3.14-blue)
 ![PostgreSQL](https://img.shields.io/badge/postgresql-18-336791)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-pendente-lightgrey)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-orange)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-todos%20os%20direitos%20reservados-red)
+![Status](https://img.shields.io/badge/status-MVP-brightgreen)
+
+> **Projeto avaliativo.** O código e a análise são de autoria própria e **não podem ser
+> copiados** — veja [LICENSE](./LICENSE). Copiar este repositório em outra avaliação é
+> plágio e viola a licença.
 
 Projeto da Situação de Aprendizagem do **Módulo 1, Semana 13** do curso Análise de
 Dados com Python [T7]: um pipeline de ponta a ponta que transforma os dados públicos de
@@ -61,9 +65,13 @@ projetoavaliativo/
 │   └── 2_transformar.py       # Raw → Silver
 ├── notebooks/
 │   └── 3_analise.ipynb        # perguntas, gráficos e Gold
+├── docs/
+│   ├── img/                   # os sete gráficos exportados
+│   └── TELAS.md               # legenda de cada visualização
 ├── data/                      # CSVs e recusas (fora do Git)
 ├── _MySQL/ _PostgreSQL/       # material do curso, como veio
-├── NOTES.md                   # decisões e aprendizados
+├── LICENSE                    # uso restrito: proíbe cópia
+├── NOTES.md                   # diário de decisões e aprendizados
 ├── requirements.txt
 └── README.md
 ```
@@ -92,7 +100,12 @@ python 2_transformar.py
 ```
 
 O `1_extrair.py` pula o download se os quatro CSVs já estiverem em
-`data/viagens_2025_6meses/` — útil para quem só quer reprocessar.
+`data/viagens_2025_6meses/` — útil para quem só quer reprocessar. Para forçar o
+download de novo, use `python 1_extrair.py --forcar-download`.
+
+O `.env` aceita três formatos em `DRIVE_FILE_ID`: o ID do arquivo, o ID da pasta ou o
+link inteiro copiado do navegador. Se for pasta, o script desce até dois níveis de
+subpasta para achar o `.zip` — a pasta do enunciado tem os arquivos dentro de `data/`.
 
 ## Resultados
 
@@ -169,6 +182,15 @@ Onde cada item da rubrica está atendido neste repositório:
   `valor_total`.
 - **A camada Raw não tem constraint por exigência do enunciado**, então ela aceita
   qualquer texto — a validação mora toda na Silver.
+
+## Licença
+
+**Todos os direitos reservados.** Este é um projeto avaliativo: o código e a análise são
+de autoria própria e não podem ser copiados, distribuídos nem reaproveitados em outra
+avaliação. Ler o repositório e citar trechos curtos com atribuição é permitido. Os dados
+da camada Raw pertencem ao Portal da Transparência, não a este projeto.
+
+O texto completo está em [LICENSE](./LICENSE).
 
 ## Tags sugeridas
 

@@ -410,6 +410,32 @@ continuavam retornando os mesmos números de antes.
 
 ---
 
+## Passo 11 — Escolhi uma licença que proíbe a cópia
+
+**O que eu fiz:** criei o arquivo `LICENSE` com uma licença própria de uso restrito.
+
+**Por que não usei MIT, Apache ou GPL:** as três são licenças de código aberto, e código
+aberto significa exatamente o contrário do que eu quero aqui — elas **permitem** copiar,
+modificar e redistribuir. A GPL é ainda mais permissiva nesse ponto: obriga quem copia a
+publicar a cópia.
+
+**O que a minha licença diz:**
+
+- proíbe copiar, distribuir, adaptar ou usar em avaliação de terceiros;
+- permite ler o repositório e citar trechos curtos com atribuição (o que a Lei 9.610/98
+  já garante para fins de estudo e crítica);
+- deixa claro que **os dados não são meus**: eles são do Portal da Transparência.
+
+**O que eu aprendi:** "sem licença" no GitHub já significa "todos os direitos reservados",
+mas ninguém lê isso. Escrever a licença deixa a regra explícita — e, num projeto
+avaliativo, deixa claro para quem chega que copiar aqui é plágio.
+
+**Um detalhe honesto:** eu não sou advogado, e a licença é um aviso de intenção, não uma
+garantia jurídica. O que ela faz de concreto é tirar qualquer desculpa de "achei que
+podia usar".
+
+---
+
 ## O que ainda falta
 
 1. **Confirmar três regras com o docente**, porque o próprio enunciado manda confirmar:
@@ -420,6 +446,37 @@ continuavam retornando os mesmos números de antes.
 2. **Fazer a revisão final** antes da entrega: revisar o README, conferir os gráficos e
    enviar o link no AVA. O pipeline já rodou do zero no ambiente real, com o download
    feito direto do Drive.
+
+---
+
+## Qual link colocar no DRIVE_FILE_ID
+
+Eu testei os três e **todos funcionam**. A diferença é quanto o script precisa andar:
+
+| O que colocar | Exemplo | O que acontece |
+| --- | --- | --- |
+| ID do **arquivo** `.zip` | `1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc` | baixa direto, mais rápido |
+| ID da pasta que **contém** o zip | `1s9PEJJSWQds4qcs3x61cfGxA1WA15Ffm` (pasta `data`) | acha o zip no primeiro nível |
+| ID da pasta **raiz** do material | `1J_0kDNI_2p3wHtmgbiwTpGD744beMvdL` | desce um nível até `data/` e acha |
+
+O `.env` atual usa a **raiz** e funciona: o script desce até dois níveis de subpasta.
+Se um dia o link mudar, trocar o ID no `.env` resolve — nada muda no código.
+
+**Por que antes não funcionava:** o `401` de leitura não era o problema. O ID era de
+pasta, e baixar *pasta* pelo endereço de *arquivo* devolve 404. Faltavam duas coisas:
+olhar dentro das subpastas e o parâmetro `authuser=0` na URL.
+
+---
+
+## Sobre o `ID_NAO_CONFIGURADO`
+
+O `config.py` do material do curso vinha com `DRIVE_FILE_ID = "COLE_AQUI_O_ID_..."`.
+Eu mantive essa constante dentro do `1_extrair.py` só para detectar "ninguém preencheu".
+
+Ela é **redundante**: se o `.env` estiver vazio, `config.DRIVE_FILE_ID` já chega vazio, e
+um `if not id_configurado` resolve. É um resquício que pode sair — fica anotado como
+melhoria, porque mexer no código agora exigiria rodar o pipeline todo de novo e não muda
+resultado nenhum.
 
 ---
 
