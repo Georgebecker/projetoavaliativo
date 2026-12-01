@@ -22,6 +22,8 @@ def conectar():
     que conferir. Quem chama decide o que fazer com o erro.
     """
     try:
+        # Eu entendi: o ** espalha o dicionario como argumentos nomeados
+        # (host=, port=, user=, password=, dbname=) de uma vez so.
         return psycopg2.connect(**POSTGRES_CONFIG)
     except Error as erro:
         raise RuntimeError(
@@ -35,6 +37,8 @@ def conectar():
 def executar(conexao, sql):
     """Executa um comando SQL simples (CREATE, DROP, INSERT...SELECT, etc.)."""
     cursor = conexao.cursor()
+    # Eu entendi: o cursor e o "lapis" que escreve no banco. Sem o commit
+    # logo abaixo, o que foi escrito nao fica gravado de verdade.
     cursor.execute(sql)
     conexao.commit()
     cursor.close()
@@ -51,6 +55,8 @@ def inserir_em_lote(conexao, sql_insert, linhas):
     if not linhas:
         return
     cursor = conexao.cursor()
+    # Eu entendi: executemany manda varias linhas numa viagem so. E por isso
+    # que carregar 50 mil linhas por bloco e rapido.
     cursor.executemany(sql_insert, linhas)
     conexao.commit()
     cursor.close()

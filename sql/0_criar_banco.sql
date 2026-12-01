@@ -40,6 +40,8 @@ DROP TABLE IF EXISTS raw_viagem CASCADE;
 -- Todas as colunas sao VARCHAR, sem PK, sem FK e sem constraint, como pede o
 -- enunciado. VARCHAR sem tamanho no PostgreSQL = texto de tamanho ilimitado,
 -- o que evita truncar "Motivo" ou "Destinos" sem avisar.
+-- Eu entendi: por isso nao escrevo VARCHAR(255) aqui. Na Raw eu nao
+-- julgo o tamanho do dado - isso e papel da Silver.
 -- Os nomes das colunas sao os mesmos dos CSVs (so removemos o espaco sobrando
 -- no fim do cabecalho do 2025_Trecho.csv).
 -- =============================================================================
@@ -152,6 +154,8 @@ COMMENT ON TABLE silver_viagem IS
     'Uma linha por viagem. valor_total e duracao_dias sao calculados no 2_transformar.py';
 
 CREATE TABLE silver_pagamento (
+    -- Eu entendi: GENERATED ALWAYS AS IDENTITY e o "auto incremento" do
+    -- PostgreSQL. No MySQL a mesma ideia se escreve AUTO_INCREMENT.
     id_pagamento        INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     id_viagem           VARCHAR(20) NOT NULL,
     num_proposta        VARCHAR(20),

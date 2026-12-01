@@ -284,6 +284,8 @@ def carregar_tabela(conexao, caminho_csv: Path, tabela: str) -> int:
         sql_insert = f"INSERT INTO {tabela} ({lista_colunas}) VALUES ({marcadores})"
 
         registrador.info("Limpando a tabela %s (TRUNCATE)...", tabela)
+                # Eu entendi: TRUNCATE e apagar a lousa antes de escrever de novo.
+        # Sem ele, rodar o script duas vezes deixaria o dobro dos dados.
         executar(conexao, f"TRUNCATE TABLE {tabela}")
 
         total = 0

@@ -121,6 +121,8 @@ def converter_moeda(valor):
     limpo = valor.replace("R$", "").replace("\xa0", "").replace(" ", "").strip()
     if limpo == "":
         return None
+    # Eu entendi a regra: se existe virgula, ela e o separador decimal; os
+    # pontos, entao, sao de milhar e precisam sair antes da conversao.
     if "," in limpo:
         limpo = limpo.replace(".", "").replace(",", ".")
     try:
@@ -186,6 +188,8 @@ def calcular_duracao(inicio, fim):
     if inicio is None or fim is None:
         return None
     dias = (fim - inicio).days
+    # Eu entendi: fim antes do inicio e erro de digitacao na fonte. Melhor
+    # devolver NULL do que devolver um numero negativo que parece valido.
     if dias < 0:
         return None
     return dias + 1
