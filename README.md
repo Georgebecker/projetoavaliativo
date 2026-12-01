@@ -76,6 +76,29 @@ projetoavaliativo/
 └── README.md
 ```
 
+## Fonte dos dados
+
+| Campo | Valor |
+| --- | --- |
+| **Origem** | [Pasta no Google Drive](https://drive.google.com/drive/folders/1J_0kDNI_2p3wHtmgbiwTpGD744beMvdL?usp=sharing) cedida para fins educacionais |
+| **Arquivo** | `viagens_2025_6meses.zip` (64,5 MB, dentro da subpasta `data`) |
+| **Período** | janeiro a junho de 2025 (seis meses) |
+| **Formato** | CSV com separador `;`, encoding `latin-1`, decimal com vírgula, datas `DD/MM/AAAA` |
+| **ID no `.env`** | `1J_0kDNI_2p3wHtmgbiwTpGD744beMvdL` — é o ID da **pasta**, e o script acha o ZIP dentro dela |
+
+O ZIP contém quatro arquivos, e cada um vira uma tabela Raw:
+
+| CSV | Linhas | Colunas |
+| --- | --- | --- |
+| `2025_Viagem.csv` | 341.860 | 22 |
+| `2025_Pagamento.csv` | 606.916 | 10 |
+| `2025_Passagem.csv` | 167.260 | 19 |
+| `2025_Trecho.csv` | 763.349 | 14 |
+
+O download é automático: o `1_extrair.py` lê o `DRIVE_FILE_ID` do `.env`, procura o `.zip`
+na pasta (descendo até dois níveis de subpasta) e baixa. A pasta precisa estar
+compartilhada como "qualquer pessoa com o link".
+
 ## Branches e fases
 
 O projeto foi construído **uma branch por fase**, e cada branch foi fechada com
