@@ -67,12 +67,12 @@ projetoavaliativo/
 │   └── 3_analise.ipynb        # perguntas, gráficos e Gold
 ├── docs/
 │   ├── img/                   # os sete gráficos exportados
+│   ├── PENTEFINO.md           # verificação final e o que ela encontrou
 │   └── TELAS.md               # legenda de cada visualização
 ├── data/                      # CSVs e recusas (fora do Git)
 ├── _MySQL/ _PostgreSQL/       # material do curso, como veio
 ├── LICENSE.txt                # todos os direitos reservados: proíbe cópia
 ├── NOTES.md                   # diário de decisões e aprendizados
-├── PENTEFINO.md               # verificação final e o que ela encontrou
 ├── requirements.txt
 └── README.md
 ```
@@ -223,7 +223,7 @@ Onde cada item da rubrica está atendido neste repositório:
 | **Modelagem e camada Silver** | 4 tabelas tipadas, PK, FK, as 8 constraints adicionais, `sequencia_trecho NOT NULL` (justificado) e 6 índices para as colunas usadas nos JOINs. |
 
 A conferência final, com o que foi verificado e o que ela encontrou, está em
-[PENTEFINO.md](./PENTEFINO.md).
+[docs/PENTEFINO.md](./docs/PENTEFINO.md).
 
 ## Transparência e limitações
 

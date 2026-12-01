@@ -558,7 +558,7 @@ a imagem publicada. Os três bateram nas sete perguntas.
 — e por isso não vê o erro.
 
 **Onde ficou:** o registro completo, com as vantagens de fazer essa checagem antes de
-entregar, está em [PENTEFINO.md](./PENTEFINO.md).
+entregar, está em [docs/PENTEFINO.md](./docs/PENTEFINO.md).
 
 ---
 
