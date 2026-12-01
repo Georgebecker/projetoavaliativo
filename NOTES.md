@@ -94,3 +94,24 @@ Fatos que mudam decisões de implementação:
   CSVs já estiverem extraídos em `data/viagens_2025_6meses/`).
 - Senha do PostgreSQL local (o `psql` responde `no password supplied`): a criação
   do banco no servidor do dono fica pendente até a credencial ir para o `.env`.
+
+---
+
+## 30/11/2026 — Passo 3: primeiro envio para o GitHub
+
+**O que aprendi:** versionar não é só guardar arquivo — é deixar o caminho visível.
+Com o histórico publicado, qualquer pessoa consegue ver a ordem em que as coisas
+foram construídas, e eu consigo voltar a qualquer ponto se a fase seguinte quebrar
+algo. E o `git status` é a última auditoria antes do push: se ele mostrar `.env` ou
+`data/`, o envio para.
+
+**O que foi feito:** repositório público `Georgebecker/projetoavaliativo` criado com
+`gh repo create`, branch `main` enviada como padrão e as três branches de fase
+(`fase-0-banco`, `fase-1-extracao`, `fase-2-silver`) publicadas junto, cada uma com
+merge `--no-ff` na `main`.
+
+**Auditoria antes do push:** 16 arquivos rastreados, 69,8 KB no total. `.env` fora do
+índice, `data/` fora do índice, nenhum CSV, nenhum ZIP, nenhuma senha.
+
+**O que ficou fora de propósito:** os ~480 MB de CSV e o `.env` com a senha do banco.
+Quem clonar o repositório baixa os dados pelo próprio `1_extrair.py`.
