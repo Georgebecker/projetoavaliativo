@@ -1,0 +1,30 @@
+
+# ---- Ambiente e segredos (protecao adicionada por novo-env.ps1) ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+id_rsa
+id_rsa.*
+credentials.json
+secrets/
+
+# ---- Dados de origem (nunca vao para o GitHub) ----
+# O ZIP do Google Drive e os CSV extraidos somam ~480 MB e sao recriados
+# pelo 1_extrair.py; nao precisam (nem devem) entrar no repositorio.
+data/
+*.zip
+*.csv
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- Saidas geradas pelo projeto ----
+saidas/
+*.log
