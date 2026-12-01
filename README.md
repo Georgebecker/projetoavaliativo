@@ -91,21 +91,6 @@ python 2_transformar.py
 O `1_extrair.py` pula o download se os quatro CSVs já estiverem em
 `data/viagens_2025_6meses/` — útil para quem só quer reprocessar.
 
-## 🚀 Convite à interação
-
-**Iniciantes:** este repositório é meu primeiro pipeline Medallion de verdade e foi
-construído em passos pequenos, um commit por etapa. Se algo aqui te ajudar, pegue uma
-tarefa simples — melhorar uma mensagem de erro, escrever um teste para o conversor de
-moeda — e abra um Pull Request. Eu reviso e explico o que mudei.
-
-**Colegas de programação:** se você encontrar um gargalo, uma brecha de segurança ou
-discordar de uma decisão de modelagem, abra uma Issue. Principalmente se discordar: as
-decisões de `duracao_dias` e `valor_total` estão documentadas no NOTES.md justamente
-para serem contestadas.
-
-**Recrutadores e visitantes:** não é tutorial copiado. O código, os erros que encontrei
-e o raciocínio estão no histórico de commits e no [NOTES.md](./NOTES.md).
-
 ## Transparência e limitações
 
 - **A Fase 3 ainda não existe.** Não há notebook, gráfico nem camada Gold neste
