@@ -31,9 +31,6 @@ from banco import conectar, executar, inserir_em_lote
 
 registrador = logging.getLogger("extrair")
 
-# Valor que veio no config.py do material base. Se continuar assim, nao ha ID.
-ID_NAO_CONFIGURADO = "COLE_AQUI_O_ID_DO_ARQUIVO_NO_DRIVE"
-
 
 def configurar_log():
     """Deixa o log legivel no terminal: hora, nivel e mensagem."""
@@ -177,7 +174,7 @@ def baixar_zip(destino: Path) -> Path:
     pasta que o enunciado fornece tambem funciona, desde que esteja publico.
     """
     id_configurado = extrair_id_do_link(config.DRIVE_FILE_ID)
-    if not id_configurado or id_configurado == ID_NAO_CONFIGURADO:
+    if not id_configurado:
         raise RuntimeError(
             "DRIVE_FILE_ID nao configurado. Coloque o ID do ZIP (ou o link da "
             f"pasta) no .env, ou deixe os quatro CSVs ja extraidos em {config.PASTA_CSV}."

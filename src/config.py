@@ -79,11 +79,11 @@ ANO = "2025"
 # ---- De onde baixar o .zip ----
 # O arquivo (enxuto, so com jan-jun de 2025) fica no Google Drive da escola.
 # Como obter: no Drive clique em "Compartilhar" -> "Qualquer pessoa com o link";
-# o link fica .../file/d/ESTE_TRECHO_E_O_ID/view -> copie o ID e cole abaixo
-# ou coloque DRIVE_FILE_ID=... no .env.
-DRIVE_FILE_ID = os.environ.get(
-    "DRIVE_FILE_ID", "https://drive.google.com/file/d/1R6re1574aCeqNfwJXQ_T7BwHCEsPfgvc/view?usp=drive_link"
-).strip()
+# o link fica .../file/d/ESTE_TRECHO_E_O_ID/view -> copie o ID e cole no .env.
+#
+# O padrao vazio e proposital: nenhum ID fica escrito no codigo. Se o .env nao
+# for preenchido, o 1_extrair.py avisa em vez de baixar o arquivo errado.
+DRIVE_FILE_ID = os.environ.get("DRIVE_FILE_ID", "").strip()
 
 # Endereco usado para baixar arquivos grandes do Drive. O "confirm=t" pula a
 # tela de aviso de virus que o Google mostra para arquivos com mais de 100 MB.
