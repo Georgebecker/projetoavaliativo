@@ -32,7 +32,7 @@ from banco import conectar, executar, inserir_em_lote
 registrador = logging.getLogger("extrair")
 
 # Valor que veio no config.py do material base. Se continuar assim, nao ha ID.
-ID_NAO_CONFIGURADO = "1s9PEJJSWQds4qcs3x61cfGxA1WA15Ffm"
+ID_NAO_CONFIGURADO = "COLE_AQUI_O_ID_DO_ARQUIVO_NO_DRIVE"
 
 
 def configurar_log():
