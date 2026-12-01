@@ -17,6 +17,10 @@ data/
 *.zip
 *.csv
 
+# ---- Material original do curso (variante MySQL) ----
+# O projeto usa o PostgreSQL, entao a pasta _MySQL fica apenas nesta maquina.
+_MySQL/
+
 # ---- Python ----
 __pycache__/
 *.py[cod]
